@@ -6,7 +6,7 @@ the language is current, widely used, or compatible with a tool.
 
 | Source | Use | Limits | Change signal | Cadence |
 | --- | --- | --- | --- | --- |
-| [PLDB](https://pldb.info/pldb.json) | Broad language discovery; published `id`, `aka`, Wikipedia, and Linguist crosswalks | Curated dataset, not a census. The public-domain statement is in its upstream README. | conditional HTTP validator; if it rotates, compare downloaded content SHA-256 with the snapshot | Weekly |
+| [PLDB](https://pldb.io/pldb.json) | Broad language discovery; published `id`, `aka`, Wikipedia, and Linguist crosswalks | Curated dataset, not a census. The public-domain statement is in its upstream README. | conditional HTTP validator; if it rotates, compare downloaded content SHA-256 with the snapshot | Weekly |
 | [Wikidata](https://query.wikidata.org/sparql) | Stable QIDs, labels, aliases, language-class membership, and package identifiers | Community-edited claims can be incomplete or wrong. Membership uses `P31/P279* Q9143`. | Hash of distinct QIDs and each entity's `schema:dateModified` value; WDQS has no usable validator for this query | Weekly |
 | [GitHub Linguist](https://github.com/github-linguist/linguist/blob/main/lib/linguist/languages.yml) | GitHub-recognized language names, aliases, IDs, and extensions | GitHub detection scope, not a global usage ranking | conditional HTTP validator; compare content SHA-256 if it rotates | Weekly |
 | [Mason Registry](https://github.com/mason-org/mason-registry) | Explicit language-tool package declarations and executables | Package listing does not prove installability or language compatibility | conditional HTTP validator; compare content SHA-256 if it rotates | Weekly |

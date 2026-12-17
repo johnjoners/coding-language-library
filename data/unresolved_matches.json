@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-11-19T00:59:21+00:00",
- "count": 238,
+ "generated_at": "2026-12-17T03:22:46+00:00",
+ "count": 245,
  "matches": [
   {
    "method": "exact-name-or-published-alias",
@@ -152,7 +152,6 @@
    "key": "m",
    "candidates": [
     "github_linguist:214",
-    "wikidata:Q15241057",
     "wikidata:Q1537488",
     "wikidata:Q1882071"
    ],
@@ -180,15 +179,6 @@
   },
   {
    "method": "exact-name-or-published-alias",
-   "key": "wl",
-   "candidates": [
-    "github_linguist:224",
-    "wikidata:Q15241057"
-   ],
-   "reason": "same-source-collision"
-  },
-  {
-   "method": "exact-name-or-published-alias",
    "key": "wolfram",
    "candidates": [
     "github_linguist:224",
@@ -207,21 +197,21 @@
   },
   {
    "method": "exact-name-or-published-alias",
-   "key": "matlab",
-   "candidates": [
-    "github_linguist:225",
-    "wikidata:Q169478",
-    "wikidata:Q37805571"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
-   "method": "exact-name-or-published-alias",
    "key": "octave",
    "candidates": [
     "github_linguist:225",
     "wikidata:Q20870787",
     "wikidata:Q223679"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
+   "key": "mercury",
+   "candidates": [
+    "github_linguist:229",
+    "wikidata:Q111913927",
+    "wikidata:Q206040"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -716,6 +706,16 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "luau",
+   "candidates": [
+    "github_linguist:365050359",
+    "wikidata:Q112119439",
+    "wikidata:Q137596074"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "tcsh",
    "candidates": [
     "github_linguist:368",
@@ -979,6 +979,15 @@
    "reason": "ambiguous-exact-name"
   },
   {
+   "method": "exact-name-or-published-alias",
+   "key": "mpl",
+   "candidates": [
+    "github_linguist:605847501",
+    "pldb:mpl"
+   ],
+   "reason": "same-source-collision"
+  },
+  {
    "method": "pldb-githubLanguage",
    "key": "CoffeeScript",
    "candidates": [
@@ -1054,6 +1063,16 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "pli",
+   "candidates": [
+    "github_linguist:78087571",
+    "pldb:pl-i",
+    "pldb:pl-i-subset-g"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "pyrex",
    "candidates": [
     "github_linguist:79",
@@ -1087,6 +1106,16 @@
     "wikidata:Q344266"
    ],
    "reason": "same-source-collision"
+  },
+  {
+   "method": "exact-name-or-published-alias",
+   "key": "dml",
+   "candidates": [
+    "github_linguist:806438883",
+    "pldb:dependent-ml",
+    "pldb:dml"
+   ],
+   "reason": "ambiguous-exact-name"
   },
   {
    "method": "exact-name-or-published-alias",
@@ -1766,6 +1795,16 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "luau",
+   "candidates": [
+    "pldb:luau",
+    "wikidata:Q112119439",
+    "wikidata:Q137596074"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "luna",
    "candidates": [
     "pldb:luna",
@@ -1780,7 +1819,6 @@
    "candidates": [
     "pldb:m-programming-language",
     "pldb:mumps",
-    "wikidata:Q15241057",
     "wikidata:Q1537488",
     "wikidata:Q1882071"
    ],
@@ -1808,22 +1846,22 @@
   },
   {
    "method": "exact-name-or-published-alias",
-   "key": "matlab",
-   "candidates": [
-    "pldb:matlab",
-    "wikidata:Q169478",
-    "wikidata:Q37805571"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
-   "method": "exact-name-or-published-alias",
    "key": "mdl",
    "candidates": [
     "pldb:mdl",
     "pldb:methodology-description-language",
     "wikidata:Q1566567",
     "wikidata:Q6715155"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
+   "key": "mercury",
+   "candidates": [
+    "pldb:mercury",
+    "wikidata:Q111913927",
+    "wikidata:Q206040"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -2131,6 +2169,16 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "sage",
+   "candidates": [
+    "pldb:sage",
+    "pldb:sagemath",
+    "wikidata:Q142232224"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "sol",
    "candidates": [
     "pldb:secure-operations-language",
@@ -2196,6 +2244,26 @@
     "wikidata:Q1753738"
    ],
    "reason": "same-source-collision"
+  },
+  {
+   "method": "exact-name-or-published-alias",
+   "key": "superbasic",
+   "candidates": [
+    "pldb:superbasic",
+    "wikidata:Q1777659",
+    "wikidata:Q85799029"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-wikipedia-sitelink",
+   "key": "superbasic",
+   "candidates": [
+    "pldb:superbasic",
+    "wikidata:Q1777659",
+    "wikidata:Q85799029"
+   ],
+   "reason": "ambiguous-crosswalk"
   },
   {
    "method": "exact-name-or-published-alias",
