@@ -4,11 +4,11 @@
   "pldb": {
    "name": "Programming Language Database",
    "role": "broad language discovery and crosswalk",
-   "data_url": "https://pldb.info/pldb.json",
+   "data_url": "https://pldb.io/pldb.json",
    "license": "Public domain, as stated in the upstream README",
    "license_url": "https://github.com/Programming-Language-DataBase/pldb/blob/main/readme.md",
    "filter": "tags contains the exact token pl",
-   "monitor": {"method": "conditional-http-sha256", "url": "https://pldb.info/pldb.json", "cadence_days": 7}
+   "monitor": {"method": "conditional-http-sha256", "url": "https://pldb.io/pldb.json", "cadence_days": 7}
   },
   "wikidata": {
    "name": "Wikidata",
