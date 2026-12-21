@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-17T03:22:46+00:00",
+ "generated_at": "2026-12-21T22:39:37+00:00",
  "sources": {
   "pldb": {
    "name": "Programming Language Database",
@@ -83,49 +83,49 @@
  },
  "source_state": {
   "pldb": {
-   "etag": "\"6b22f3c8-af5505\"",
-   "last_modified": "Wed, 16 Dec 2026 20:25:44 GMT",
-   "records": 5193,
-   "programming_languages": 3487,
-   "retrieved_at": "2026-12-17T03:21:49+00:00"
+   "etag": "\"6b295348-af713b\"",
+   "last_modified": "Mon, 21 Dec 2026 16:26:48 GMT",
+   "records": 5197,
+   "programming_languages": 3491,
+   "retrieved_at": "2026-12-21T22:38:47+00:00"
   },
   "wikidata": {
-   "items": 1978,
-   "requested_ids": 1979,
+   "items": 1977,
+   "requested_ids": 1978,
    "missing_ids": [
     "Q137924569"
    ],
-   "qid_digest": "95c28eba2cd409063fedce5d4e93bcbdcc0286edbeb592b48db18e8d37b17f52",
-   "retrieved_at": "2026-12-17T03:22:41+00:00"
+   "qid_digest": "5dccad9216ca24ea852823bdabf9b1ae685804e4f622acb1aa08f6db2fe461c5",
+   "retrieved_at": "2026-12-21T22:39:36+00:00"
   },
   "github_linguist": {
    "etag": "\"3f4678446d9e285a8733d80be87b2afb504449845a8db876ad53302a0848f6c4\"",
    "entries": 869,
    "programming_languages": 589,
-   "retrieved_at": "2026-12-17T03:22:41+00:00"
+   "retrieved_at": "2026-12-21T22:39:36+00:00"
   },
   "mason_registry": {
-   "etag": "\"0x8DF5BDFC93B4192\"",
-   "last_modified": "Thu, 17 Dec 2026 01:48:02 GMT",
+   "etag": "\"0x8DF5F93531A20DD\"",
+   "last_modified": "Mon, 21 Dec 2026 18:50:46 GMT",
    "packages": 608,
-   "retrieved_at": "2026-12-17T03:22:42+00:00"
+   "retrieved_at": "2026-12-21T22:39:37+00:00"
   },
   "homebrew": {
-   "etag": "\"6b235235-1f5f10e\"",
-   "last_modified": "Thu, 17 Dec 2026 03:08:37 GMT",
-   "formulae": 8787,
-   "retrieved_at": "2026-12-17T03:22:46+00:00"
+   "etag": "\"6b29a9f1-1f61c7d\"",
+   "last_modified": "Mon, 21 Dec 2026 22:36:33 GMT",
+   "formulae": 8801,
+   "retrieved_at": "2026-12-21T22:39:37+00:00"
   },
   "wikipedia_seed": {
    "revision": 1391317625,
-   "retrieved_at": "2026-12-17T03:21:45+00:00",
+   "retrieved_at": "2026-12-21T22:38:47+00:00",
    "entries": 671
   }
  },
  "counts": {
-  "languages": 4629,
-  "pldb_records": 3487,
-  "wikidata_items": 1978,
+  "languages": 4633,
+  "pldb_records": 3491,
+  "wikidata_items": 1977,
   "github_linguist_languages": 589,
   "with_multiple_identity_sources": 1165,
   "with_mason_tools": 130,
@@ -133,7 +133,7 @@
   "wikipedia_candidates": 671,
   "wikipedia_linked_candidates": 557,
   "wikipedia_only_candidates": 42,
-  "unresolved_identity_matches": 245,
+  "unresolved_identity_matches": 243,
   "unresolved_mason_language_names": 102,
   "mason_packages_associated": 501,
   "mason_lsp_packages": 269,
@@ -1668,7 +1668,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:pypi/clang-format@23.1.5",
+     "source_id": "pkg:pypi/clang-format@23.1.8",
      "executables": {
       "clang-format": "pypi:clang-format",
       "clang-format-diff.py": "pypi:clang-format-diff{{ take_if_not(is_platform(\"win\"), \".py\") }}",
@@ -1737,7 +1737,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/oxfmt@0.82.0",
+     "source_id": "pkg:npm/oxfmt@0.83.0",
      "executables": {
       "oxfmt": "npm:oxfmt"
      },
@@ -1768,7 +1768,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/prettier@3.10.2",
+     "source_id": "pkg:npm/prettier@3.10.3",
      "executables": {
       "prettier": "npm:prettier"
      },
@@ -1921,7 +1921,7 @@
      "licenses": [
       "MIT-0"
      ],
-     "source_id": "pkg:pypi/cfn-lint@1.63.0",
+     "source_id": "pkg:pypi/cfn-lint@1.64.0",
      "executables": {
       "cfn-lint": "pypi:cfn-lint"
      },
@@ -1966,7 +1966,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -2933,8 +2933,8 @@
     "actionscript 3",
     "actionscript3",
     "AS",
-    "AS3",
-    "as3"
+    "as3",
+    "AS3"
    ],
    "sources": {
     "github_linguist": {
@@ -2990,7 +2990,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582132219
+     "lastrevid": 2585351359
     }
    },
    "matches": [
@@ -6692,7 +6692,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570458734
+     "lastrevid": 2584164182
     }
    },
    "matches": [],
@@ -11829,14 +11829,11 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q344266",
+   "id": "pldb:asp.net",
    "name": "ASP.NET",
    "aliases": [
-    "Active Server Pages",
-    "ASP",
     "aspx",
-    "aspx-vb",
-    "Classic ASP"
+    "aspx-vb"
    ],
    "sources": {
     "github_linguist": {
@@ -11861,28 +11858,6 @@
      "name": "ASP.NET",
      "wikipedia": "https://en.wikipedia.org/wiki/ASP.NET",
      "githubLanguage": "ASP.NET"
-    },
-    "wikidata": {
-     "id": "Q344266",
-     "name": "Active Server Pages",
-     "aliases": [
-      "ASP",
-      "ASP.Net",
-      "Classic ASP"
-     ],
-     "description": "server-side script engine",
-     "enwiki": "Active Server Pages",
-     "claims": {
-      "official_site": [
-       "https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms526064(v=vs.90)",
-       "https://www.asp.net"
-      ],
-      "instance_of": [
-       "Q1330336",
-       "Q9143"
-      ]
-     },
-     "lastrevid": 2570439107
     }
    },
    "matches": [
@@ -11892,22 +11867,6 @@
      "sources": [
       "github_linguist",
       "pldb"
-     ]
-    },
-    {
-     "method": "exact-name-or-published-alias",
-     "key": "aspnet",
-     "sources": [
-      "pldb",
-      "wikidata"
-     ]
-    },
-    {
-     "method": "exact-name-or-published-alias",
-     "key": "aspnet",
-     "sources": [
-      "github_linguist",
-      "wikidata"
      ]
     },
     {
@@ -11921,7 +11880,6 @@
    ],
    "readiness": [
     "github-language-identified",
-    "wikidata-linked",
     "pldb-listed"
    ],
    "package_identifiers": {},
@@ -13619,8 +13577,8 @@
    "id": "wikidata:Q784816",
    "name": "AutoHotkey",
    "aliases": [
-    "AHK",
-    "ahk"
+    "ahk",
+    "AHK"
    ],
    "sources": {
     "github_linguist": {
@@ -13680,7 +13638,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2580861048
+     "lastrevid": 2584718566
     }
    },
    "matches": [
@@ -16193,7 +16151,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570438500
+     "lastrevid": 2584504499
     }
    },
    "matches": [
@@ -18844,7 +18802,7 @@
      "licenses": [
       "BSD-2-Clause"
      ],
-     "source_id": "pkg:pypi/oelint-adv@9.15.0",
+     "source_id": "pkg:pypi/oelint-adv@9.15.2",
      "executables": {
       "oelint-adv": "pypi:oelint-adv"
      },
@@ -20914,8 +20872,8 @@
    "aliases": [
     "b****fuck",
     "BF",
-    "Brainf***",
     "BrainF***",
+    "Brainf***",
     "brainf**k",
     "Brainf*ck",
     "brainfsck",
@@ -21071,7 +21029,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/brighterscript@0.73.9",
+     "source_id": "pkg:npm/brighterscript@0.73.10",
      "executables": {
       "bsc": "npm:bsc"
      },
@@ -21089,7 +21047,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/brighterscript-formatter@1.8.5",
+     "source_id": "pkg:npm/brighterscript-formatter@1.8.6",
      "executables": {
       "bsfmt": "npm:bsfmt"
      },
@@ -21107,7 +21065,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/%40rokucommunity/bslint@0.8.49",
+     "source_id": "pkg:npm/%40rokucommunity/bslint@0.8.50",
      "executables": {
       "bslint": "npm:bslint"
      },
@@ -21982,6 +21940,25 @@
    "tools": []
   },
   {
+   "id": "pldb:bytec",
+   "name": "ByteC",
+   "aliases": [],
+   "sources": {
+    "pldb": {
+     "id": "bytec",
+     "name": "ByteC"
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "pldb-listed",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
    "id": "pldb:bytelisp",
    "name": "ByteLisp",
    "aliases": [],
@@ -22533,7 +22510,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:nuget/SharpDbg.Cli@0.1.13",
+     "source_id": "pkg:nuget/SharpDbg.Cli@0.1.22",
      "executables": {
       "sharpdbg": "nuget:sharpdbg"
      },
@@ -22556,7 +22533,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:pypi/clang-format@23.1.5",
+     "source_id": "pkg:pypi/clang-format@23.1.8",
      "executables": {
       "clang-format": "pypi:clang-format",
       "clang-format-diff.py": "pypi:clang-format-diff{{ take_if_not(is_platform(\"win\"), \".py\") }}",
@@ -22576,7 +22553,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:nuget/csharpier@1.2.6",
+     "source_id": "pkg:nuget/csharpier@1.4.3",
      "executables": {
       "csharpier": "nuget:csharpier"
      },
@@ -22594,7 +22571,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:nuget/csharp-ls@0.24.0",
+     "source_id": "pkg:nuget/csharp-ls@0.30.0",
      "executables": {
       "csharp-ls": "nuget:csharp-ls"
      },
@@ -22679,7 +22656,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:nuget/roslyn-language-server@5.12.0-1.26426.8",
+     "source_id": "pkg:nuget/roslyn-language-server@5.12.0-1.26475.2",
      "executables": {
       "roslyn-language-server": "nuget:roslyn-language-server"
      },
@@ -22718,7 +22695,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -22745,7 +22722,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -23130,7 +23107,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:pypi/clang-format@23.1.5",
+     "source_id": "pkg:pypi/clang-format@23.1.8",
      "executables": {
       "clang-format": "pypi:clang-format",
       "clang-format-diff.py": "pypi:clang-format-diff{{ take_if_not(is_platform(\"win\"), \".py\") }}",
@@ -23240,7 +23217,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -28520,8 +28497,8 @@
     "IL Assembly",
     "ilasm",
     "Microsoft Intermediate Language MSIL",
-    "MSIL",
-    "msil"
+    "msil",
+    "MSIL"
    ],
    "sources": {
     "github_linguist": {
@@ -29793,7 +29770,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582836012
+     "lastrevid": 2584721773
     }
    },
    "matches": [
@@ -31417,8 +31394,8 @@
    "id": "wikidata:Q1023897",
    "name": "CMU Common Lisp",
    "aliases": [
-    "cmucl",
-    "CMUCL"
+    "CMUCL",
+    "cmucl"
    ],
    "sources": {
     "pldb": {
@@ -34696,8 +34673,8 @@
    "name": "Coq",
    "aliases": [
     "rocq",
-    "Rocq prover",
-    "Rocq Prover"
+    "Rocq Prover",
+    "Rocq prover"
    ],
    "sources": {
     "github_linguist": {
@@ -35712,7 +35689,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:generic/cqframework/cql-language-server@v5.1.0",
+     "source_id": "pkg:generic/cqframework/cql-language-server@v5.2.0",
      "executables": {
       "cql-language-server": "java-jar:cql-ls-service.jar"
      },
@@ -37066,7 +37043,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:golang/cuelang.org/go@v0.18.0#cmd/cue",
+     "source_id": "pkg:golang/cuelang.org/go@v0.18.1#cmd/cue",
      "executables": {
       "cue": "golang:cue"
      },
@@ -39287,7 +39264,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:github/Dart-Code/Dart-Code@v3.148.0",
+     "source_id": "pkg:github/Dart-Code/Dart-Code@v3.150.0",
      "executables": {
       "dart-debug-adapter": "node:extension/out/dist/debug.js"
      },
@@ -39346,7 +39323,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -40669,7 +40646,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570498290
+     "lastrevid": 2584164464
     }
    },
    "matches": [
@@ -41553,8 +41530,8 @@
    "id": "wikidata:Q427002",
    "name": "DIGITAL Command Language",
    "aliases": [
-    "DCL",
-    "dcl"
+    "dcl",
+    "DCL"
    ],
    "sources": {
     "github_linguist": {
@@ -45199,7 +45176,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570447837
+     "lastrevid": 2584255725
     }
    },
    "matches": [
@@ -45824,7 +45801,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -46379,8 +46356,8 @@
     ".el",
     "cask",
     "eask",
-    "elisp",
     "Elisp",
+    "elisp",
     "emacs",
     "lisp data"
    ],
@@ -47660,7 +47637,7 @@
     {
      "name": "erlang",
      "available": true,
-     "version": "29.2",
+     "version": "29.2.1",
      "executables": [
       "ct_run",
       "dialyzer",
@@ -49731,8 +49708,8 @@
    "name": "F#",
    "aliases": [
     "F Sharp",
-    "fsharp",
     "FSharp",
+    "fsharp",
     "F♯"
    ],
    "sources": {
@@ -49918,7 +49895,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:nuget/SharpDbg.Cli@0.1.13",
+     "source_id": "pkg:nuget/SharpDbg.Cli@0.1.22",
      "executables": {
       "sharpdbg": "nuget:sharpdbg"
      },
@@ -49936,7 +49913,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:nuget/fantomas@7.0.5",
+     "source_id": "pkg:nuget/fantomas@8.1.3",
      "executables": {
       "fantomas": "nuget:fantomas"
      },
@@ -49972,7 +49949,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:nuget/fsautocomplete@0.83.0",
+     "source_id": "pkg:nuget/fsautocomplete@0.88.3",
      "executables": {
       "fsautocomplete": "nuget:fsautocomplete"
      },
@@ -49985,9 +49962,9 @@
    "name": "F*",
    "aliases": [
     "F star",
-    "fstar",
+    "FStar",
     "Fstar",
-    "FStar"
+    "fstar"
    ],
    "sources": {
     "github_linguist": {
@@ -59369,7 +59346,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2583364841
+     "lastrevid": 2584374408
     }
    },
    "matches": [
@@ -59444,10 +59421,10 @@
    "id": "wikidata:Q120316074",
    "name": "Gnolang",
    "aliases": [
-    "gno",
     "Gno",
-    "gnovm",
-    "GnoVM"
+    "gno",
+    "GnoVM",
+    "gnovm"
    ],
    "sources": {
     "github_linguist": {
@@ -59543,8 +59520,8 @@
    "id": "wikidata:Q6024222",
    "name": "GNU Awk",
    "aliases": [
-    "Gawk",
-    "gawk"
+    "gawk",
+    "Gawk"
    ],
    "sources": {
     "wikidata": {
@@ -59771,8 +59748,8 @@
    "id": "wikidata:Q50378369",
    "name": "GNU epsilon",
    "aliases": [
-    "Epsilon",
-    "epsilon"
+    "epsilon",
+    "Epsilon"
    ],
    "sources": {
     "wikidata": {
@@ -60925,7 +60902,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2583365249
+     "lastrevid": 2583903898
     }
    },
    "matches": [
@@ -61397,8 +61374,8 @@
    "id": "wikidata:Q5593683",
    "name": "Grammatical Framework",
    "aliases": [
-    "gf",
-    "GF"
+    "GF",
+    "gf"
    ],
    "sources": {
     "github_linguist": {
@@ -62125,7 +62102,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -64591,7 +64568,7 @@
      "licenses": [
       "MPL-2.0"
      ],
-     "source_id": "pkg:golang/github.com/hashicorp/hcl/v2@v2.25.0#cmd/hclfmt",
+     "source_id": "pkg:golang/github.com/hashicorp/hcl/v2@v2.26.0#cmd/hclfmt",
      "executables": {
       "hclfmt": "golang:hclfmt"
      },
@@ -64722,7 +64699,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -65301,7 +65278,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -65373,7 +65350,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/kubescape/kubescape@v4.0.21",
+     "source_id": "pkg:github/kubescape/kubescape@v4.0.23",
      "executables": {
       "kubescape": "{{source.asset.bin}}"
      },
@@ -66073,7 +66050,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570653451
+     "lastrevid": 2584410411
     }
    },
    "matches": [
@@ -68137,8 +68114,8 @@
    "aliases": [
     "CL",
     "CLLE",
-    "Control Language",
     "control language",
+    "Control Language",
     "ile cl"
    ],
    "sources": {
@@ -69593,7 +69570,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570623208
+     "lastrevid": 2584176159
     }
    },
    "matches": [],
@@ -69729,6 +69706,25 @@
     "pldb": {
      "id": "impl",
      "name": "Industrial Modeling and Programming Language"
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "pldb-listed",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
+   "id": "pldb:infal",
+   "name": "Infal",
+   "aliases": [],
+   "sources": {
+    "pldb": {
+     "id": "infal",
+     "name": "Infal"
     }
    },
    "matches": [],
@@ -71941,7 +71937,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570690406
+     "lastrevid": 2584169292
     }
    },
    "matches": [],
@@ -73115,7 +73111,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:pypi/clang-format@23.1.5",
+     "source_id": "pkg:pypi/clang-format@23.1.8",
      "executables": {
       "clang-format": "pypi:clang-format",
       "clang-format-diff.py": "pypi:clang-format-diff{{ take_if_not(is_platform(\"win\"), \".py\") }}",
@@ -73273,7 +73269,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/Hessesian/kmp-lsp@v0.27.0",
+     "source_id": "pkg:github/Hessesian/kmp-lsp@v0.28.1",
      "executables": {
       "kmp-lsp": "{{source.asset.bin}}"
      },
@@ -73328,7 +73324,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:github/idelice/jls@v0.12.0",
+     "source_id": "pkg:github/idelice/jls@v0.13.0",
      "executables": {
       "jls": "{{source.asset.lsp}}",
       "jls-debug-adapter": "{{source.asset.dap}}"
@@ -73368,7 +73364,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -73413,7 +73409,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -73980,7 +73976,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:npm/typescript@7.0.2",
+     "source_id": "pkg:npm/typescript@7.1.2",
      "executables": {
       "tsc": "npm:tsc"
      },
@@ -74041,7 +74037,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:pypi/clang-format@23.1.5",
+     "source_id": "pkg:pypi/clang-format@23.1.8",
      "executables": {
       "clang-format": "pypi:clang-format",
       "clang-format-diff.py": "pypi:clang-format-diff{{ take_if_not(is_platform(\"win\"), \".py\") }}",
@@ -74074,7 +74070,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/oxfmt@0.82.0",
+     "source_id": "pkg:npm/oxfmt@0.83.0",
      "executables": {
       "oxfmt": "npm:oxfmt"
      },
@@ -74105,7 +74101,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/prettier@3.10.2",
+     "source_id": "pkg:npm/prettier@3.10.3",
      "executables": {
       "prettier": "npm:prettier"
      },
@@ -74403,7 +74399,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/oxlint@1.97.0",
+     "source_id": "pkg:npm/oxlint@1.98.0",
      "executables": {
       "oxlint": "npm:oxlint"
      },
@@ -74462,7 +74458,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -74551,7 +74547,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -77019,7 +77015,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/oxfmt@0.82.0",
+     "source_id": "pkg:npm/oxfmt@0.83.0",
      "executables": {
       "oxfmt": "npm:oxfmt"
      },
@@ -77050,7 +77046,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/prettier@3.10.2",
+     "source_id": "pkg:npm/prettier@3.10.3",
      "executables": {
       "prettier": "npm:prettier"
      },
@@ -80758,7 +80754,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/Hessesian/kmp-lsp@v0.27.0",
+     "source_id": "pkg:github/Hessesian/kmp-lsp@v0.28.1",
      "executables": {
       "kmp-lsp": "{{source.asset.bin}}"
      },
@@ -80833,7 +80829,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -83116,7 +83112,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582870503
+     "lastrevid": 2584398785
     }
    },
    "matches": [
@@ -85250,8 +85246,8 @@
     "ISO/IEC 13816",
     "JIS X 3012",
     "Lisp (programming language)",
-    "LISt Processor",
-    "List Processor"
+    "List Processor",
+    "LISt Processor"
    ],
    "sources": {
     "pldb": {
@@ -90134,7 +90130,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2517680466
+     "lastrevid": 2584780076
     }
    },
    "matches": [
@@ -101202,8 +101198,8 @@
    "aliases": [
     "asm",
     "Assembly",
-    "nasm",
-    "NASM"
+    "NASM",
+    "nasm"
    ],
    "sources": {
     "github_linguist": {
@@ -101331,6 +101327,25 @@
     "pldb": {
      "id": "network-control-language",
      "name": "Network Control Language"
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "pldb-listed",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
+   "id": "pldb:neura",
+   "name": "Neura",
+   "aliases": [],
+   "sources": {
+    "pldb": {
+     "id": "neura",
+     "name": "Neura"
     }
    },
    "matches": [],
@@ -102820,7 +102835,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570724842
+     "lastrevid": 2584146499
     }
    },
    "matches": [
@@ -102854,7 +102869,7 @@
      "licenses": [
       "Unlicense"
      ],
-     "source_id": "pkg:cargo/alejandra_cli@5.0.0?repository_url=https://github.com/kamadorueda/alejandra",
+     "source_id": "pkg:cargo/alejandra_cli@6.1.0?repository_url=https://github.com/kamadorueda/alejandra",
      "executables": {
       "alejandra": "cargo:alejandra"
      },
@@ -104437,7 +104452,7 @@
     {
      "name": "nushell",
      "available": true,
-     "version": "0.117.0",
+     "version": "0.118.0",
      "executables": [
       "nu",
       "nu_plugin_custom_values",
@@ -106493,7 +106508,7 @@
        "Q899523"
       ]
      },
-     "lastrevid": 2549063975
+     "lastrevid": 2585308048
     }
    },
    "matches": [
@@ -108353,7 +108368,7 @@
        "Q3496485"
       ]
      },
-     "lastrevid": 2578035969
+     "lastrevid": 2584383695
     }
    },
    "matches": [],
@@ -108555,8 +108570,8 @@
     "abl",
     "openedge",
     "OpenEdge Advanced Business Language",
-    "progress",
     "Progress",
+    "progress",
     "Progress 4GL"
    ],
    "sources": {
@@ -110924,8 +110939,8 @@
    "id": "wikidata:Q7118053",
    "name": "PACT I",
    "aliases": [
-    "PACT",
     "Pact",
+    "PACT",
     "PACT IA"
    ],
    "sources": {
@@ -114315,7 +114330,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582093521
+     "lastrevid": 2584393756
     }
    },
    "matches": [
@@ -114398,7 +114413,7 @@
     {
      "name": "php",
      "available": true,
-     "version": "8.6.0",
+     "version": "8.6.1",
      "executables": [
       "pear",
       "peardev",
@@ -114540,7 +114555,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:composer/symplify/easy-coding-standard@13.3.26",
+     "source_id": "pkg:composer/symplify/easy-coding-standard@13.3.27",
      "executables": {
       "ecs": "composer:ecs"
      },
@@ -114721,7 +114736,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:composer/vimeo/psalm@7.41.0",
+     "source_id": "pkg:composer/vimeo/psalm@7.45.2",
      "executables": {
       "psalm": "composer:psalm",
       "psalm-language-server": "composer:psalm-language-server",
@@ -114807,7 +114822,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -114888,7 +114903,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -116241,7 +116256,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2571839935
+     "lastrevid": 2584359264
     }
    },
    "matches": [
@@ -117232,8 +117247,8 @@
    "id": "wikidata:Q47607",
    "name": "PL/SQL",
    "aliases": [
-    "sql",
     "SQL",
+    "sql",
     "Structural Query Language"
    ],
    "sources": {
@@ -117389,7 +117404,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/sql-formatter@15.10.0",
+     "source_id": "pkg:npm/sql-formatter@15.10.1",
      "executables": {
       "sql-formatter": "npm:sql-formatter"
      },
@@ -117446,7 +117461,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/quarylabs/sqruff@v0.44.0",
+     "source_id": "pkg:github/quarylabs/sqruff@v0.45.0",
      "executables": {
       "sqruff": "{{source.asset.bin}}"
      },
@@ -117556,7 +117571,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/sqlfluff@4.6.0",
+     "source_id": "pkg:pypi/sqlfluff@4.6.1",
      "executables": {
       "sqlfluff": "pypi:sqlfluff"
      },
@@ -123002,7 +123017,7 @@
        "Q683111"
       ]
      },
-     "lastrevid": 2553452499
+     "lastrevid": 2584401575
     }
    },
    "matches": [
@@ -123957,7 +123972,7 @@
       "Apache-2.0",
       "MIT"
      ],
-     "source_id": "pkg:github/astral-sh/uv@0.13.15",
+     "source_id": "pkg:github/astral-sh/uv@0.14.0",
      "executables": {
       "uv": "{{source.asset.uv}}",
       "uvw": "{{source.asset.uvw}}",
@@ -123977,7 +123992,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/debugpy@1.8.22",
+     "source_id": "pkg:pypi/debugpy@1.8.23",
      "executables": {
       "debugpy": "pyvenv:debugpy",
       "debugpy-adapter": "pyvenv:debugpy.adapter"
@@ -124518,7 +124533,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/pytest-language-server@0.26.1",
+     "source_id": "pkg:pypi/pytest-language-server@0.26.2",
      "executables": {
       "pytest-language-server": "pypi:pytest-language-server"
      },
@@ -124668,7 +124683,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -124740,7 +124755,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/mypy@2.4.1",
+     "source_id": "pkg:pypi/mypy@2.5.0",
      "executables": {
       "mypy": "pypi:mypy",
       "dmypy": "pypi:dmypy",
@@ -124913,7 +124928,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -125041,7 +125056,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:github/astral-sh/ruff@0.17.7",
+     "source_id": "pkg:github/astral-sh/ruff@0.17.8",
      "executables": {
       "ruff": "{{source.asset.bin}}"
      },
@@ -125115,7 +125130,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/ty@1.4.0",
+     "source_id": "pkg:pypi/ty@1.5.0",
      "executables": {
       "ty": "pypi:ty"
      },
@@ -125152,7 +125167,7 @@
      "licenses": [
       "GPL-3.0"
      ],
-     "source_id": "pkg:pypi/pymobiledevice3@11.77.5",
+     "source_id": "pkg:pypi/pymobiledevice3@11.78.1",
      "executables": {
       "pymobiledevice3": "pypi:pymobiledevice3"
      },
@@ -126260,6 +126275,37 @@
       ]
      },
      "lastrevid": 2576377963
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "wikidata-linked",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
+   "id": "wikidata:Q142763853",
+   "name": "Q142763853",
+   "aliases": [],
+   "sources": {
+    "wikidata": {
+     "id": "Q142763853",
+     "name": "Q142763853",
+     "aliases": [],
+     "description": "",
+     "enwiki": null,
+     "claims": {
+      "source_repository": [
+       "https://github.com/rems-project/sail"
+      ],
+      "instance_of": [
+       "Q9143"
+      ]
+     },
+     "lastrevid": 2584399864
     }
    },
    "matches": [],
@@ -128281,7 +128327,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2577047972
+     "lastrevid": 2584796575
     }
    },
    "matches": [
@@ -128893,7 +128939,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570468109
+     "lastrevid": 2584553955
     }
    },
    "matches": [
@@ -130181,8 +130227,8 @@
    "id": "wikidata:Q795929",
    "name": "REALBasic (now Xojo)",
    "aliases": [
-    "REALbasic",
-    "REALBasic"
+    "REALBasic",
+    "REALbasic"
    ],
    "sources": {
     "github_linguist": {
@@ -130284,8 +130330,8 @@
    "id": "wikidata:Q63565848",
    "name": "Reason",
    "aliases": [
-    "ReasonML",
-    "reasonml"
+    "reasonml",
+    "ReasonML"
    ],
    "sources": {
     "github_linguist": {
@@ -134963,7 +135009,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -137054,7 +137100,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -137081,7 +137127,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -138695,8 +138741,8 @@
    "id": "wikidata:Q7424380",
    "name": "Secure Operations Language",
    "aliases": [
-    "SOL",
-    "sol"
+    "sol",
+    "SOL"
    ],
    "sources": {
     "pldb": {
@@ -143473,7 +143519,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/awslabs/smithy-language-server@0.11.0",
+     "source_id": "pkg:github/awslabs/smithy-language-server@0.11.1",
      "executables": {
       "smithy-language-server": "{{source.asset.bin}}"
      },
@@ -143821,7 +143867,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582327230
+     "lastrevid": 2583917926
     }
    },
    "matches": [],
@@ -146858,8 +146904,8 @@
    "id": "wikidata:Q597330",
    "name": "Standard ML",
    "aliases": [
-    "sml",
-    "SML"
+    "SML",
+    "sml"
    ],
    "sources": {
     "github_linguist": {
@@ -147100,7 +147146,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570468608
+     "lastrevid": 2584398985
     }
    },
    "matches": [
@@ -149505,7 +149551,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/svelte-language-server@0.19.0",
+     "source_id": "pkg:npm/svelte-language-server@0.19.2",
      "executables": {
       "svelteserver": "npm:svelteserver"
      },
@@ -152825,8 +152871,8 @@
    "id": "wikidata:Q7475278",
    "name": "Text Executive Programming Language",
    "aliases": [
-    "TEX",
-    "tex"
+    "tex",
+    "TEX"
    ],
    "sources": {
     "pldb": {
@@ -156992,7 +157038,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:npm/typescript@7.0.2",
+     "source_id": "pkg:npm/typescript@7.1.2",
      "executables": {
       "tsc": "npm:tsc"
      },
@@ -157061,7 +157107,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/oxfmt@0.82.0",
+     "source_id": "pkg:npm/oxfmt@0.83.0",
      "executables": {
       "oxfmt": "npm:oxfmt"
      },
@@ -157092,7 +157138,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/prettier@3.10.2",
+     "source_id": "pkg:npm/prettier@3.10.3",
      "executables": {
       "prettier": "npm:prettier"
      },
@@ -157371,7 +157417,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/oxlint@1.97.0",
+     "source_id": "pkg:npm/oxlint@1.98.0",
      "executables": {
       "oxlint": "npm:oxlint"
      },
@@ -157430,7 +157476,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/snyk/cli@v1.1309.1",
+     "source_id": "pkg:github/snyk/cli@v1.1310.0",
      "executables": {
       "snyk": "{{source.asset.file}}"
      },
@@ -157519,7 +157565,7 @@
      "licenses": [
       "LGPL-2.1-or-later"
      ],
-     "source_id": "pkg:pypi/semgrep@1.189.0",
+     "source_id": "pkg:pypi/semgrep@1.190.0",
      "executables": {
       "semgrep": "pypi:semgrep",
       "pysemgrep": "pypi:pysemgrep"
@@ -158394,7 +158440,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570628640
+     "lastrevid": 2584761265
     }
    },
    "matches": [
@@ -158431,6 +158477,25 @@
     "pldb": {
      "id": "umta",
      "name": "UMTA"
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "pldb-listed",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
+   "id": "pldb:una",
+   "name": "Una",
+   "aliases": [],
+   "sources": {
+    "pldb": {
+     "id": "una",
+     "name": "Una"
     }
    },
    "matches": [],
@@ -161837,12 +161902,12 @@
    "name": "Visual Basic .NET",
    "aliases": [
     "vb .net",
-    "VB.NET",
     "vb.net",
+    "VB.NET",
     "vb.net VisualBasic.NET",
     "vbnet",
-    "visual basic",
-    "Visual Basic"
+    "Visual Basic",
+    "visual basic"
    ],
    "sources": {
     "github_linguist": {
@@ -163533,8 +163598,8 @@
    "id": "wikidata:Q20155677",
    "name": "WebAssembly",
    "aliases": [
-    "Wasm",
     "wasm",
+    "Wasm",
     "WASM",
     "wast",
     "WebASM"
@@ -164755,7 +164820,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2578404065
+     "lastrevid": 2583899320
     }
    },
    "matches": [
@@ -166512,14 +166577,13 @@
        "Q110994345",
        "Q235557",
        "Q24451526",
-       "Q37045",
        "Q3839507"
       ],
       "subclass_of": [
        "Q37045"
       ]
      },
-     "lastrevid": 2582168296
+     "lastrevid": 2585253539
     }
    },
    "matches": [],
@@ -167664,7 +167728,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2541297826
+     "lastrevid": 2585232665
     }
    },
    "matches": [
@@ -168905,37 +168969,6 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q77799695",
-   "name": "Zedra",
-   "aliases": [],
-   "sources": {
-    "wikidata": {
-     "id": "Q77799695",
-     "name": "Zedra",
-     "aliases": [],
-     "description": "programming language",
-     "enwiki": null,
-     "claims": {
-      "implemented_in": [
-       "Q77801077"
-      ],
-      "instance_of": [
-       "Q9143"
-      ]
-     },
-     "lastrevid": 2570803105
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
    "id": "pldb:zeek",
    "name": "Zeek",
    "aliases": [],
@@ -169368,7 +169401,7 @@
        "Q951497"
       ]
      },
-     "lastrevid": 2575560264
+     "lastrevid": 2583980701
     }
    },
    "matches": [
