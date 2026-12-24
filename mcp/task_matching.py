@@ -8,6 +8,7 @@ from typing import Any
 
 
 MAX_RESULTS = 20
+TASK_KINDS = {"api", "cli", "web"}
 CAPABILITY_STATUSES = {"supported", "supported_with_conditions", "unsupported", "unknown"}
 VERIFICATION_STATUSES = {"catalogue_only", "source_documented", "environment_checked", "project_tested"}
 RANK_WEIGHTS = {
@@ -83,6 +84,10 @@ def _profiles(profiles: dict[str, Any]) -> list[dict[str, Any]]:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{context}.{field} must be a non-empty string")
         ids.append(stack["id"])
+        kinds = stack.get("task_kinds")
+        if kinds is not None and (not isinstance(kinds, list) or not kinds
+                                  or any(not isinstance(value, str) or value not in TASK_KINDS for value in kinds)):
+            raise ValueError(f"{context}.task_kinds must be a list of supported task kinds")
         for field in ("framework", "runtime"):
             value = stack.get(field)
             if value is not None and not isinstance(value, str):
@@ -126,7 +131,11 @@ def _profiles(profiles: dict[str, Any]) -> list[dict[str, Any]]:
 def _validate_task(task: dict[str, Any]) -> None:
     if not isinstance(task, dict) or not isinstance(task.get("task"), str) or not task["task"].strip():
         raise ValueError("task_profile.task must be a non-empty string")
-    allowed = {"task", "existing_project", "target", "requirements", "priorities", "team_experience", "unknowns"}
+    if "task_kind" in task:
+        task_kind = task["task_kind"]
+        if not isinstance(task_kind, str) or task_kind not in TASK_KINDS:
+            raise ValueError("task_profile.task_kind must be api, cli, or web")
+    allowed = {"task", "task_kind", "existing_project", "target", "requirements", "priorities", "team_experience", "unknowns"}
     extra = set(task) - allowed
     if extra:
         raise ValueError("unsupported task_profile fields: " + ", ".join(sorted(extra)))
@@ -179,6 +188,16 @@ def _capability_result(stack: dict[str, Any], key: str) -> tuple[str, dict[str, 
 
 def _hard_constraints(task: dict[str, Any], stack: dict[str, Any]) -> dict[str, list[str]]:
     result = {"passed": [], "failed": [], "unknown": []}
+    task_kind = task.get("task_kind")
+    if task_kind:
+        kinds = stack.get("task_kinds")
+        label = f"task_kind={task_kind}"
+        if kinds is None:
+            result["unknown"].append(label)
+        elif task_kind in kinds:
+            result["passed"].append(label)
+        else:
+            result["failed"].append(label)
     checks: list[tuple[str, str]] = []
     target = task.get("target", {})
     if target.get("platform"):

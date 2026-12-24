@@ -7,6 +7,9 @@
 - Run only one harvest/build sequence at a time; these commands share generated files.
 - `data/sources.json` records source roles, terms, filters, and monitoring methods. `data/source_state.json` records generated revisions, validators, content digests, and counts. Check upstream changes with `scripts/monitor_sources.py` before refreshing.
 - `data/discovery_candidates.json` preserves Wikipedia candidates that link to, conflict with, or are not represented in the canonical union.
+- `data/build_recipes.json` holds curated, executable Rust CLI, Python API, and TypeScript web recipes. Run their checks only in disposable locations outside the repo. Record exact tested versions and keep broader compatibility unknown.
+- `inspect_project` reads only fixed root manifests and lockfiles through a pinned directory descriptor. Reject symlinks, hardlinks, special files, and oversized input; do not traverse project directories or execute project code.
+- `plan_build` returns a recipe digest and caller-executed checks. The MCP server must not execute them.
 - `data/adapters.json` is the registry for adapter commands and tested pairings. Record a pairing as tested only after a real handshake and tool request succeed.
 - Join source records only through stable identifiers, published crosswalks, exact page links, exact names, or source-published aliases. Leave ambiguous joins unresolved.
 - Keep source provenance, revision or retrieval time, license, match rule, and counts with the generated records.

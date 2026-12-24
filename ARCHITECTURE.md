@@ -18,5 +18,14 @@ a structured task profile; conditional support stays unknown, and unevidenced
 constraints are reported rather than guessed. Constraint terms left in the
 task text are flagged in `unstructured_terms`, not parsed.
 
+`inspect_project` reads a bounded allowlist of root manifests and lockfiles without
+executing project code. It keeps dependency declarations, resolved versions, and
+framework evidence separate. `plan_build` returns a digest, version scope, and
+installation and check commands from curated Rust CLI, Python API, and TypeScript
+web recipes. The server does not run those commands. Installation may use the
+network; subsequent checks must be run by the authorized caller in a disposable
+or project-local environment. A tested recipe does not establish compatibility
+for another project or toolchain.
+
 A catalogue match is not a compatibility check. Python with Pyright is the only
 adapter pairing marked tested.

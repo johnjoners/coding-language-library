@@ -5247,8 +5247,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path data-edge-from="snapshots" data-edge-to="mcp_server" data-edge-label="read JSON" data-edge-key="8" data-composition-points="700,290;800,290" data-composition-crossover="halo" data-composition-independent="true" d="M 700 290 L 800 290" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:9">
-          <path data-graph-role="automatic-crossover-underlay" d="M 920 290 L 1010 290" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="mcp_server" data-edge-to="mcp_client" data-edge-label="stdio MCP" data-edge-key="9" data-composition-points="920,290;1010,290" data-composition-crossover="halo" data-composition-independent="true" d="M 920 290 L 1010 290" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 920 297 L 957 297 Q 965 297 965 305 L 965 482 Q 965 490 973 490 L 1010 490" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="mcp_server" data-edge-to="project_builder" data-edge-label="plans · manifest evidence" data-edge-key="9" data-composition-points="920,297;965,297;965,490;1010,490" data-composition-crossover="halo" data-composition-independent="true" d="M 920 297 L 957 297 Q 965 297 965 305 L 965 482 Q 965 490 973 490 L 1010 490" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:10">
+          <path data-graph-role="automatic-crossover-underlay" d="M 920 283 L 1010 283" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="mcp_server" data-edge-to="mcp_client" data-edge-label="stdio MCP" data-edge-key="10" data-composition-points="920,283;1010,283" data-composition-crossover="halo" data-composition-independent="true" d="M 920 283 L 1010 283" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
 
         <!-- Components -->
@@ -5321,27 +5325,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="515" y="84" class="t-muted" font-size="9" text-anchor="middle">human merge gate</text>
         </g>
 
-        <g id="node-mcp_server" data-node-id="mcp_server" data-node-label="Read-only MCP" tabindex="0" role="button" aria-label="Focus Read-only MCP, 7 tools · ranking, coding-language-library" aria-pressed="false" data-node-kind="backend" data-node-sublabel="7 tools · ranking" data-node-context="coding-language-library">
-          <title>Read-only MCP · 7 tools · ranking · coding-language-library</title>
+        <g id="node-mcp_server" data-node-id="mcp_server" data-node-label="Read-only MCP" tabindex="0" role="button" aria-label="Focus Read-only MCP, 9 tools · plans, coding-language-library" aria-pressed="false" data-node-kind="backend" data-node-sublabel="9 tools · plans" data-node-context="coding-language-library">
+          <title>Read-only MCP · 9 tools · plans · coding-language-library</title>
           <rect x="800" y="260" width="120" height="60" rx="8" class="c-mask"/>
           <rect x="800" y="260" width="120" height="60" rx="8" class="c-backend" data-animate="node" style="--step:9" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(806 266) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="860" y="288" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Read-only MCP</text>
-        <text data-detail="context" x="860" y="304" class="t-muted" font-size="9" text-anchor="middle">7 tools · ranking</text>
+        <text data-detail="context" x="860" y="304" class="t-muted" font-size="9" text-anchor="middle">9 tools · plans</text>
         </g>
 
         <g id="node-mcp_client" data-node-id="mcp_client" data-node-label="MCP client" tabindex="0" role="button" aria-label="Focus MCP client, stdio, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="stdio" data-node-context="Architecture component">
           <title>MCP client · stdio · Architecture component</title>
           <rect x="1010" y="260" width="120" height="60" rx="8" class="c-mask"/>
-          <rect x="1010" y="260" width="120" height="60" rx="8" class="c-external" data-animate="node" style="--step:10" stroke-width="1.5"/>
+          <rect x="1010" y="260" width="120" height="60" rx="8" class="c-external" data-animate="node" style="--step:11" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1016 266) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="1070" y="288" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">MCP client</text>
         <text data-detail="context" x="1070" y="304" class="t-muted" font-size="9" text-anchor="middle">stdio</text>
+        </g>
+
+        <g id="node-project_builder" data-node-id="project_builder" data-node-label="Project builder" tabindex="0" role="button" aria-label="Focus Project builder, caller executes checks, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="caller executes checks" data-node-context="Architecture component">
+          <title>Project builder · caller executes checks · Architecture component</title>
+          <rect x="1010" y="460" width="120" height="60" rx="8" class="c-mask"/>
+          <rect x="1010" y="460" width="120" height="60" rx="8" class="c-external" data-animate="node" style="--step:10" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(1016 466) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1070" y="488" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Project builder</text>
+        <text data-detail="context" x="1070" y="504" class="t-muted" font-size="8.4" text-anchor="middle">caller executes checks</text>
         </g>
 
         <!-- Connection labels -->
@@ -5381,9 +5397,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <rect x="723.4" y="270" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
           <text x="750" y="280" class="t-edge-default" font-size="8" text-anchor="middle">read JSON</text>
         </g>
-        <g data-detail="context" data-edge-from="mcp_server" data-edge-to="mcp_client" data-edge-label="stdio MCP" data-edge-key="9">
-          <rect x="938.4" y="270" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="965" y="280" class="t-edge-default" font-size="8" text-anchor="middle">stdio MCP</text>
+        <g data-detail="context" data-edge-from="mcp_server" data-edge-to="project_builder" data-edge-label="plans · manifest evidence" data-edge-key="9">
+          <rect x="900" y="373.5" width="130" height="14" rx="3" class="c-mask"/>
+          <text x="965" y="383.5" class="t-edge-default" font-size="8" text-anchor="middle">plans · manifest evidence</text>
+        </g>
+        <g data-detail="context" data-edge-from="mcp_server" data-edge-to="mcp_client" data-edge-label="stdio MCP" data-edge-key="10">
+          <rect x="938.4" y="263" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="965" y="273" class="t-edge-default" font-size="8" text-anchor="middle">stdio MCP</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
@@ -5619,6 +5639,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <ul>
           <li>The MCP server reads committed records; it does not install packages or launch language servers.</li>
+          <li>Project inspection reads fixed root manifests only. Build plans are data for an authorized caller to execute.</li>
           <li>Stack ranking filters on evidenced hard constraints; conditional or missing evidence stays unknown.</li>
           <li>Python with Pyright is the only adapter pairing marked tested.</li>
         </ul>

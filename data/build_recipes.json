@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "id": "python-api",
+      "language": "Python",
+      "language_id": "wikidata:Q28865",
+      "task_kind": "api",
+      "description": "Small FastAPI JSON API with an in-process endpoint test.",
+      "version_requirements": {
+        "tested": {
+          "Python": "3.11.16",
+          "uv": "0.11.28",
+          "fastapi": "0.168.1",
+          "httpx2": "2.18.1",
+          "pytest": "9.2.0"
+        },
+        "compatibility_scope": "Only this environment and direct dependency set is project-tested; the pyproject requires Python >=3.11 but no broader runtime compatibility is claimed."
+      },
+      "source_urls": [
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+          "applies_to": "FastAPI application construction and GET path operations"
+        },
+        {
+          "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+          "applies_to": "In-process TestClient assertions with pytest"
+        }
+      ],
+      "files": {
+        "pyproject.toml": "[project]\nname = \"recipe-python-api\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\n  \"fastapi==0.168.1\",\n  \"httpx2==2.18.1\",\n  \"pytest==9.2.0\",\n]\n\n[tool.pytest.ini_options]\npythonpath = [\".\"]\n",
+        "app/main.py": "from fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/health\")\ndef health() -> dict[str, str]:\n    return {\"status\": \"ok\"}\n",
+        "tests/test_main.py": "from fastapi.testclient import TestClient\n\nfrom app.main import app\n\n\ndef test_health_endpoint() -> None:\n    response = TestClient(app).get(\"/health\")\n\n    assert response.status_code == 200\n    assert response.json() == {\"status\": \"ok\"}\n"
+      },
+      "checks": [
+        {
+          "id": "install",
+          "argv": ["uv", "sync", "--python", "3.11.16"],
+          "purpose": "Create an isolated environment and resolve the three exact direct dependency pins.",
+          "network": true,
+          "prerequisites": ["uv 0.11.28", "Python 3.11.16", "Access to PyPI for an uncached install"]
+        },
+        {
+          "id": "test",
+          "argv": ["uv", "run", "--frozen", "pytest", "-q"],
+          "purpose": "Exercise GET /health through FastAPI TestClient without opening a network socket.",
+          "network": false,
+          "prerequisites": ["Successful install check"]
+        }
+      ],
+      "tool_routes": {
+        "language_server": {
+          "name": "pyright",
+          "adapter": "mcp-language-server",
+          "adapter_pair_status": "not_tested",
+          "evidence": "The mcp-language-server and Pyright pairing is recorded for a separate Python file in adapters.json; it is not recorded for this project."
+        },
+        "formatter": {
+          "name": "black",
+          "adapter": null,
+          "adapter_pair_status": "not_applicable",
+          "evidence": "Black is a Python route in the inventory; formatter execution is not recorded for this recipe."
+        }
+      }
+    },
+    {
+      "id": "typescript-web",
+      "language": "TypeScript",
+      "language_id": "wikidata:Q978185",
+      "task_kind": "web",
+      "description": "TypeScript browser page bundled by Vite with a unit test.",
+      "version_requirements": {
+        "tested": {
+          "Node.js": "26.8.1",
+          "npm": "11.19.0",
+          "TypeScript": "7.0.2",
+          "Vite": "8.4.4",
+          "Vitest": "5.1.2"
+        },
+        "compatibility_scope": "Only these exact direct dependencies on this Node.js runtime are project-tested; browser targets and other runtime versions are not compatibility claims."
+      },
+      "source_urls": [
+        {
+          "url": "https://vite.dev/guide/build",
+          "applies_to": "Production bundling from index.html into dist"
+        },
+        {
+          "url": "https://vite.dev/guide/features",
+          "applies_to": "TypeScript transpilation scope and the need for a separate tsc --noEmit type check"
+        },
+        {
+          "url": "https://vitest.dev/guide/",
+          "applies_to": "Single-run unit tests with the vitest run command"
+        },
+        {
+          "url": "https://www.typescriptlang.org/tsconfig/",
+          "applies_to": "TypeScript compiler options used by tsconfig.json"
+        }
+      ],
+      "files": {
+        "package.json": "{\n  \"name\": \"recipe-typescript-web\",\n  \"private\": true,\n  \"version\": \"0.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"build\": \"vite build\",\n    \"typecheck\": \"tsc --noEmit\",\n    \"test\": \"vitest run\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"7.0.2\",\n    \"vite\": \"8.4.4\",\n    \"vitest\": \"5.1.2\"\n  }\n}\n",
+        "tsconfig.json": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"lib\": [\"ES2022\", \"DOM\", \"DOM.Iterable\"],\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"strict\": true,\n    \"noEmit\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}\n",
+        "index.html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Recipe greeting</title>\n  </head>\n  <body>\n    <main id=\"app\"></main>\n    <script type=\"module\" src=\"/src/main.ts\"></script>\n  </body>\n</html>\n",
+        "src/message.ts": "export function greeting(name: string): string {\n  return `Hello, ${name}!`;\n}\n",
+        "src/message.test.ts": "import { expect, test } from \"vitest\";\nimport { greeting } from \"./message\";\n\ntest(\"greets the supplied name\", () => {\n  expect(greeting(\"reader\")).toBe(\"Hello, reader!\");\n});\n",
+        "src/main.ts": "import { greeting } from \"./message\";\n\nconst app = document.querySelector<HTMLElement>(\"#app\");\nif (app === null) {\n  throw new Error(\"Missing #app element\");\n}\n\nconst heading = document.createElement(\"h1\");\nheading.textContent = greeting(\"reader\");\napp.append(heading);\n"
+      },
+      "checks": [
+        {
+          "id": "install",
+          "argv": ["npm", "install"],
+          "purpose": "Install the exact direct development dependency pins and generate a lockfile.",
+          "network": true,
+          "prerequisites": ["Node.js 26.8.1", "npm 11.19.0", "Access to the npm registry for an uncached install"]
+        },
+        {
+          "id": "typecheck",
+          "argv": ["npm", "run", "typecheck"],
+          "purpose": "Type-check browser and test modules without emitting JavaScript.",
+          "network": false,
+          "prerequisites": ["Successful install check"]
+        },
+        {
+          "id": "test",
+          "argv": ["npm", "test"],
+          "purpose": "Run the greeting unit test once with Vitest.",
+          "network": false,
+          "prerequisites": ["Successful install check"]
+        },
+        {
+          "id": "build",
+          "argv": ["npm", "run", "build"],
+          "purpose": "Bundle index.html and its TypeScript module graph into dist for static hosting.",
+          "network": false,
+          "prerequisites": ["Successful install check"]
+        }
+      ],
+      "tool_routes": {
+        "language_server": {
+          "name": "typescript-language-server",
+          "adapter": "mcp-language-server",
+          "adapter_pair_status": "not_tested",
+          "evidence": "The mcp-language-server and typescript-language-server pairing is not recorded in adapters.json."
+        },
+        "formatter": {
+          "name": "prettier",
+          "adapter": null,
+          "adapter_pair_status": "not_applicable",
+          "evidence": "Prettier is a TypeScript inventory route; formatter execution is not recorded for this recipe."
+        }
+      }
+    },
+    {
+      "id": "rust-cli",
+      "language": "Rust",
+      "language_id": "wikidata:Q575650",
+      "task_kind": "cli",
+      "description": "Dependency-free Rust greeting CLI with argument handling tests.",
+      "version_requirements": {
+        "tested": {
+          "Cargo": "1.100.0",
+          "rustc": "1.100.0",
+          "rust-version": ">=1.85"
+        },
+        "compatibility_scope": "Only Cargo and rustc 1.100.0 are project-tested; Cargo.toml declares rust-version >=1.85 for edition 2024 but that minimum was not separately tested."
+      },
+      "source_urls": [
+        {
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-build.html",
+          "applies_to": "Local and offline Cargo build behavior"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/guide/tests.html",
+          "applies_to": "Unit tests in source files and execution with cargo test"
+        },
+        {
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-run.html",
+          "applies_to": "Running a binary and passing arguments after the -- separator"
+        }
+      ],
+      "files": {
+        "Cargo.toml": "[package]\nname = \"recipe-rust-cli\"\nversion = \"0.1.0\"\nedition = \"2024\"\nrust-version = \"1.85\"\n",
+        "src/main.rs": "use std::env;\n\nfn greeting(name: &str) -> String {\n    format!(\"Hello, {name}!\")\n}\n\nfn main() {\n    let name = env::args().nth(1).unwrap_or_else(|| \"world\".to_owned());\n    println!(\"{}\", greeting(&name));\n}\n\n#[cfg(test)]\nmod tests {\n    use super::greeting;\n\n    #[test]\n    fn greets_a_name() {\n        assert_eq!(greeting(\"reader\"), \"Hello, reader!\");\n    }\n}\n"
+      },
+      "checks": [
+        {
+          "id": "build",
+          "argv": ["cargo", "build", "--offline"],
+          "purpose": "Generate the dependency-free lockfile and compile the CLI using the installed Rust toolchain.",
+          "network": false,
+          "prerequisites": ["Cargo 1.100.0", "rustc 1.100.0"]
+        },
+        {
+          "id": "test",
+          "argv": ["cargo", "test", "--locked", "--offline"],
+          "purpose": "Compile and run the greeting unit test without fetching dependencies.",
+          "network": false,
+          "prerequisites": ["Cargo 1.100.0", "rustc 1.100.0", "Cargo.lock generated"]
+        },
+        {
+          "id": "run",
+          "argv": ["cargo", "run", "--locked", "--offline", "--", "reader"],
+          "purpose": "Run the compiled CLI and print Hello, reader! to standard output.",
+          "network": false,
+          "prerequisites": ["Cargo 1.100.0", "rustc 1.100.0", "Cargo.lock generated"]
+        }
+      ],
+      "tool_routes": {
+        "language_server": {
+          "name": "rust-analyzer",
+          "adapter": "mcp-language-server",
+          "adapter_pair_status": "not_tested",
+          "evidence": "The mcp-language-server and rust-analyzer pairing is not recorded in adapters.json."
+        },
+        "formatter": {
+          "name": "rustfmt",
+          "adapter": null,
+          "adapter_pair_status": "not_applicable",
+          "evidence": "rustfmt is the official Rust formatter; formatter execution is not recorded for this recipe."
+        }
+      }
+    }
+  ]
+}

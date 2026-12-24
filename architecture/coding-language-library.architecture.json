@@ -73,7 +73,7 @@
       "id": "mcp_server",
       "type": "backend",
       "label": "Read-only MCP",
-      "sublabel": "7 tools \u00b7 ranking",
+      "sublabel": "9 tools · plans",
       "pos": [
         800,
         260
@@ -87,6 +87,16 @@
       "pos": [
         1010,
         260
+      ]
+    },
+    {
+      "id": "project_builder",
+      "type": "external",
+      "label": "Project builder",
+      "sublabel": "caller executes checks",
+      "pos": [
+        1010,
+        460
       ]
     }
   ],
@@ -155,6 +165,13 @@
     },
     {
       "from": "mcp_server",
+      "to": "project_builder",
+      "label": "plans · manifest evidence",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "mcp_server",
       "to": "mcp_client",
       "label": "stdio MCP"
     }
@@ -182,6 +199,7 @@
       "title": "Runtime boundary",
       "items": [
         "The MCP server reads committed records; it does not install packages or launch language servers.",
+        "Project inspection reads fixed root manifests only. Build plans are data for an authorized caller to execute.",
         "Stack ranking filters on evidenced hard constraints; conditional or missing evidence stays unknown.",
         "Python with Pyright is the only adapter pairing marked tested."
       ]

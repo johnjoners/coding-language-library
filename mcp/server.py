@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 import sys
 from collections import Counter
@@ -11,8 +12,12 @@ from pathlib import Path
 from typing import Any
 
 if __package__:
+    from .build_plans import plan_build
+    from .project_inspector import inspect_project
     from .task_matching import compare_candidates, get_suitability_evidence, recommend_stack
 else:
+    from build_plans import plan_build
+    from project_inspector import inspect_project
     from task_matching import compare_candidates, get_suitability_evidence, recommend_stack
 
 HERE = Path(__file__).resolve().parent
@@ -162,19 +167,38 @@ def tool_get_suitability_evidence(args: dict[str, Any]) -> str:
     return json.dumps(result, ensure_ascii=False, indent=1)
 
 
+def tool_plan_build(args: dict[str, Any]) -> str:
+    registry = json.loads((DATA / "build_recipes.json").read_text(encoding="utf-8"))
+    return json.dumps(plan_build(args.get("recipe_id", ""), registry), ensure_ascii=False, indent=1)
+
+
+def tool_inspect_project(args: dict[str, Any]) -> str:
+    path = args.get("path")
+    if not isinstance(path, str) or not path.strip():
+        raise ValueError("path is required")
+    return json.dumps(inspect_project(path), ensure_ascii=False, indent=1)
+
+
 TASK_PROFILE_SCHEMA = json.loads((DATA / "task_profile.schema.json").read_text(encoding="utf-8"))
 
 
+READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
+
+
 TOOLS = {
- "search_index": (tool_search_index, {"description": "Search canonical identities, aliases, extensions, source IDs, package IDs, and linked tools.",
+ "inspect_project": (tool_inspect_project, {"description": "Read fixed root manifests and lockfiles for Rust, Python, and TypeScript. No project code runs.",
+  "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}}, "required": ["path"]}}),
+ "plan_build": (tool_plan_build, {"description": "Return a curated build plan and checks for the caller to execute. No commands run. The digest is SHA-256 of the UTF-8 bytes of digest_content, the complete recipe as JSON.",
+  "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"recipe_id": {"type": "string", "enum": ["python-api", "typescript-web", "rust-cli"]}}, "required": ["recipe_id"]}}),
+ "search_index": (tool_search_index, {"annotations": READ_ONLY,"description": "Search canonical identities, aliases, extensions, source IDs, package IDs, and linked tools.",
   "inputSchema": {"type": "object", "properties": {"query": {"type": "string"}, "offset": {"type": "integer", "default": 0}, "limit": {"type": "integer", "default": 25}}, "required": ["query"]}}),
- "list_shelf": (tool_list_shelf, {"description": "Page through the source union or filter by source coverage and recorded tooling.",
+ "list_shelf": (tool_list_shelf, {"annotations": READ_ONLY,"description": "Page through the source union or filter by source coverage and recorded tooling.",
   "inputSchema": {"type": "object", "properties": {"filter": {"type": "string", "enum": ["all", "language-server", "runtime-or-compiler", "development-tools", "package-manager", "linguist", "wikidata", "pldb", "single-source"], "default": "all"}, "offset": {"type": "integer", "default": 0}, "limit": {"type": "integer", "default": 50}}}}),
- "get_language": (tool_get_language, {"description": "Get a source-linked record and its tool and adapter evidence.", "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}}),
- "check_tools": (tool_check_tools, {"description": "Check recorded language-tool and Homebrew executable names against PATH.", "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}, "limit": {"type": "integer", "default": 40}}, "required": ["name"]}}),
- "recommend_stack": (tool_recommend_stack, {"description": "Rank recorded language stacks for a structured task profile. Unknown constraints remain visible; the tool installs nothing.", "annotations": {"readOnlyHint": True}, "inputSchema": {"type": "object", "properties": {"task_profile": TASK_PROFILE_SCHEMA, "limit": {"type": "integer", "default": 5, "minimum": 1, "maximum": 20}}, "required": ["task_profile"]}}),
- "compare_candidates": (tool_compare_candidates, {"description": "Compare stack IDs against one structured task profile, including failed and unknown constraints.", "annotations": {"readOnlyHint": True}, "inputSchema": {"type": "object", "properties": {"candidate_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "task_profile": TASK_PROFILE_SCHEMA}, "required": ["candidate_ids", "task_profile"]}}),
- "get_suitability_evidence": (tool_get_suitability_evidence, {"description": "Return documented suitability claims and evidence for a canonical language ID.", "annotations": {"readOnlyHint": True}, "inputSchema": {"type": "object", "properties": {"language_id": {"type": "string"}, "capability": {"type": "string"}}, "required": ["language_id"]}}),
+ "get_language": (tool_get_language, {"annotations": READ_ONLY,"description": "Get a source-linked record and its tool and adapter evidence.", "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}}),
+ "check_tools": (tool_check_tools, {"annotations": READ_ONLY,"description": "Check recorded language-tool and Homebrew executable names against PATH.", "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}, "limit": {"type": "integer", "default": 40}}, "required": ["name"]}}),
+ "recommend_stack": (tool_recommend_stack, {"description": "Rank recorded language stacks for a structured task profile. Unknown constraints remain visible; the tool installs nothing.", "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"task_profile": TASK_PROFILE_SCHEMA, "limit": {"type": "integer", "default": 5, "minimum": 1, "maximum": 20}}, "required": ["task_profile"]}}),
+ "compare_candidates": (tool_compare_candidates, {"description": "Compare stack IDs against one structured task profile, including failed and unknown constraints.", "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"candidate_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "task_profile": TASK_PROFILE_SCHEMA}, "required": ["candidate_ids", "task_profile"]}}),
+ "get_suitability_evidence": (tool_get_suitability_evidence, {"description": "Return documented suitability claims and evidence for a canonical language ID.", "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"language_id": {"type": "string"}, "capability": {"type": "string"}}, "required": ["language_id"]}}),
 }
 
 
@@ -184,34 +208,96 @@ def respond(msg_id: Any, result: Any = None, error: Any = None) -> dict[str, Any
     return out
 
 
+def has_nonfinite_number(value: Any) -> bool:
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, float) and not math.isfinite(item):
+            return True
+        if isinstance(item, dict):
+            pending.extend(item.values())
+        elif isinstance(item, list):
+            pending.extend(item)
+    return False
+
+
 def handle(msg: dict[str, Any]) -> dict[str, Any] | None:
+    if not isinstance(msg, dict):
+        return respond(None, error={"code": -32600, "message": "invalid request: envelope must be an object"})
     method, msg_id = msg.get("method"), msg.get("id")
-    if method == "notifications/initialized" or msg_id is None: return None
+    if nesting_depth(msg_id) > MAX_JSON_NESTING:
+        return respond(None, error={"code": -32600, "message": "invalid request: excessively nested value"})
+    valid_id = (msg_id is None or isinstance(msg_id, str) or
+                (isinstance(msg_id, (int, float)) and not isinstance(msg_id, bool)
+                 and not has_nonfinite_number(msg_id)))
+    if msg.get("jsonrpc") != "2.0" or not isinstance(method, str) or not valid_id:
+        return respond(msg_id if valid_id else None,
+                       error={"code": -32600, "message": "invalid request"})
+    if "id" not in msg: return None
+    if "params" in msg and not isinstance(msg["params"], (dict, list)):
+        return respond(msg_id, error={"code": -32602, "message": "invalid params: expected an object"})
+    if has_nonfinite_number(msg.get("params")):
+        return respond(msg_id, error={"code": -32602, "message": "invalid params: nonfinite number"})
     if method == "initialize":
         return respond(msg_id, {"protocolVersion": PROTOCOL, "capabilities": {"tools": {}}, "serverInfo": {"name": "coding-language-library", "version": "0.3.2"}})
     if method == "ping": return respond(msg_id, {})
     if method == "tools/list": return respond(msg_id, {"tools": [{"name": n, **spec} for n, (_, spec) in TOOLS.items()]})
     if method == "tools/call":
-        params = msg.get("params", {}); name = params.get("name")
+        params = msg.get("params", {})
+        if not isinstance(params, dict):
+            return respond(msg_id, error={"code": -32602, "message": "invalid params: expected an object"})
+        name = params.get("name")
+        if not isinstance(name, str):
+            return respond(msg_id, error={"code": -32602, "message": "invalid params: tool name must be a string"})
         if name not in TOOLS: return respond(msg_id, error={"code": -32602, "message": f"unknown tool {name}"})
+        arguments = params.get("arguments", {})
+        if arguments is None:
+            arguments = {}
+        if not isinstance(arguments, dict):
+            return respond(msg_id, error={"code": -32602, "message": "invalid params: arguments must be an object"})
         try:
-            text = TOOLS[name][0](params.get("arguments", {}) or {})
+            text = TOOLS[name][0](arguments)
             return respond(msg_id, {"content": [{"type": "text", "text": text}], "isError": False})
         except (ValueError, KeyError, OSError, TypeError) as exc:
             return respond(msg_id, {"content": [{"type": "text", "text": str(exc)}], "isError": True})
     return respond(msg_id, error={"code": -32601, "message": f"method not found: {method}"})
 
 
+MAX_JSON_NESTING = 100
+
+
+def nesting_depth(value: Any, depth: int = 0) -> int:
+    if depth > MAX_JSON_NESTING:
+        return depth
+    if isinstance(value, dict):
+        return max((nesting_depth(item, depth + 1) for item in value.values()), default=depth)
+    if isinstance(value, list):
+        return max((nesting_depth(item, depth + 1) for item in value), default=depth)
+    return depth
+
+
+def write_reply(reply: dict[str, Any]) -> None:
+    if nesting_depth(reply) > MAX_JSON_NESTING:
+        reply = respond(None, error={"code": -32600, "message": "invalid request: excessively nested value"})
+    encoded = json.dumps(reply, ensure_ascii=True, check_circular=False)
+    sys.stdout.write(encoded + "\n")
+    sys.stdout.flush()
+
+
+def reject_json_constant(value: str) -> None:
+    raise ValueError("non-JSON numeric constant")
+
+
 def main() -> int:
     for line in sys.stdin:
         if not line.strip(): continue
-        try: msg = json.loads(line)
-        except json.JSONDecodeError:
+        try: msg = json.loads(line, parse_constant=reject_json_constant)
+        except (json.JSONDecodeError, RecursionError, ValueError):
             sys.stdout.write(json.dumps(respond(None, error={"code": -32700, "message": "parse error"})) + "\n")
             sys.stdout.flush(); continue
         reply = handle(msg)
         if reply is not None:
-            sys.stdout.write(json.dumps(reply, ensure_ascii=False) + "\n"); sys.stdout.flush()
+            write_reply(reply)
     return 0
 
 
