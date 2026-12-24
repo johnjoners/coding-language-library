@@ -20,12 +20,24 @@ task text are flagged in `unstructured_terms`, not parsed.
 
 `inspect_project` reads a bounded allowlist of root manifests and lockfiles without
 executing project code. It keeps dependency declarations, resolved versions, and
-framework evidence separate. `plan_build` returns a digest, version scope, and
-installation and check commands from curated Rust CLI, Python API, and TypeScript
-web recipes. The server does not run those commands. Installation may use the
-network; subsequent checks must be run by the authorized caller in a disposable
-or project-local environment. A tested recipe does not establish compatibility
-for another project or toolchain.
+framework evidence separate. `guide_build_project` combines that evidence with the
+committed recipe registry to suggest independent Rust, Python, and TypeScript tool
+routes and fixed argv checks. Missing or invalid matching evidence suppresses checks
+and is reported as an evidence gap. Manifest values never become commands, and no
+starter files are returned. Tool availability and compatibility remain unknown
+without test evidence. Each stack includes a recipe digest and version scope as a
+reference for comparison with `plan_build`, not a task match or compatibility claim.
+Inspection and guidance responses are paginated and capped; individual oversized
+items may be clipped. Suggested checks can execute project-controlled code and
+require caller authorization in a trusted or isolated environment.
+`plan_build` returns a digest, version scope, and installation
+and check commands from curated Rust CLI, Python API, and TypeScript web recipes.
+The server does not run either planner's commands or modify the project. Installation
+may use the network; subsequent checks must be run by the authorized caller in a
+disposable or project-local environment. The caller must also account for build
+artifacts and possible environment synchronization or package downloads during
+checks. A tested recipe does not establish compatibility for another project or
+toolchain.
 
 A catalogue match is not a compatibility check. Python with Pyright is the only
 adapter pairing marked tested.

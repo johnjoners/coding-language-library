@@ -28,6 +28,23 @@ class ServerProtocolTests(unittest.TestCase):
         self.assertEqual(responses[-1], {"jsonrpc": "2.0", "id": 99, "result": {}})
         return responses[0]
 
+    def test_all_tools_advertise_output_schemas_and_structured_results(self):
+        from mcp.server import handle
+        tools = handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]
+        self.assertEqual(len(tools), 10)
+        for tool in tools:
+            with self.subTest(tool=tool["name"]):
+                self.assertEqual(tool["outputSchema"]["type"], "object")
+                self.assertIn("required", tool["outputSchema"])
+        for name in ("inspect_project", "guide_build_project"):
+            tool = next(tool for tool in tools if tool["name"] == name)
+            self.assertEqual(tool["inputSchema"]["required"], ["path"])
+            properties = tool["inputSchema"]["properties"]
+            self.assertIn("continuation_token", properties)
+            self.assertIn("max_bytes", properties)
+            self.assertIn("offset", properties)
+            self.assertEqual(tool["outputSchema"]["properties"]["pagination"]["type"], "object")
+
     def test_unpaired_surrogate_request_id_is_echoed_and_server_continues(self):
         response = self.assert_ping_survives({"jsonrpc": "2.0", "id": "\ud800", "method": "ping"})
         self.assertEqual(response, {"jsonrpc": "2.0", "id": "\ud800", "result": {}})
@@ -41,8 +58,8 @@ class ServerProtocolTests(unittest.TestCase):
                 "params": {"name": "inspect_project", "arguments": {"path": str(Path(directory).resolve())}},
             })
             self.assertFalse(response["result"]["isError"])
-            project = json.loads(response["result"]["content"][0]["text"])
-            self.assertEqual(project["dependencies"][0]["requirement"], "\ud800")
+            project = json.loads(response["result"]["content"][0]["text"])["data"]
+            self.assertEqual(project["dependencies[0]"]["requirement"], "\ud800")
 
     def test_nonfinite_limit_is_invalid_params_and_server_continues(self):
         message = ('{"jsonrpc":"2.0","id":1,"method":"tools/call",'

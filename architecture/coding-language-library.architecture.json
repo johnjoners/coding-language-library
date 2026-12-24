@@ -73,7 +73,7 @@
       "id": "mcp_server",
       "type": "backend",
       "label": "Read-only MCP",
-      "sublabel": "9 tools · plans",
+      "sublabel": "10 tools · read-only",
       "pos": [
         800,
         260

@@ -13,10 +13,12 @@ from typing import Any
 
 if __package__:
     from .build_plans import plan_build
+    from .project_guidance import guide_build_project
     from .project_inspector import inspect_project
     from .task_matching import compare_candidates, get_suitability_evidence, recommend_stack
 else:
     from build_plans import plan_build
+    from project_guidance import guide_build_project
     from project_inspector import inspect_project
     from task_matching import compare_candidates, get_suitability_evidence, recommend_stack
 
@@ -172,11 +174,137 @@ def tool_plan_build(args: dict[str, Any]) -> str:
     return json.dumps(plan_build(args.get("recipe_id", ""), registry), ensure_ascii=False, indent=1)
 
 
+def _encoded_size(value: Any) -> int:
+    return len(json.dumps(value, ensure_ascii=True, separators=(",", ":")).encode("utf-8"))
+
+
+def _bounded_item(item: Any, budget: int, depth: int = 0) -> Any:
+    if budget <= 0 and isinstance(item, (dict, list)):
+        return {"truncated": True, "reason": "item clipped to fit max_bytes"}
+    if isinstance(item, str):
+        encoded = item.encode("utf-8", "surrogatepass")
+        if len(encoded) <= budget:
+            return item
+        text = item[:budget]
+        while text and len(text.encode("utf-8", "surrogatepass")) > budget:
+            text = text[:-1]
+        clipped = {"truncated": True, "omitted_bytes": len(encoded) - len(text.encode("utf-8", "surrogatepass"))}
+        if text:
+            clipped["value"] = text
+        return clipped
+    if depth >= 4:
+        return {"truncated": True, "reason": "nesting limit"}
+    if isinstance(item, dict):
+        entries = list(item.items())
+        result = {str(key)[:64]: _bounded_item(value, max(0, budget // 4), depth + 1)
+                  for key, value in entries[:12]}
+        if len(entries) > 12:
+            result["_truncated_fields"] = len(entries) - 12
+        return result
+    if isinstance(item, list):
+        result = [_bounded_item(value, max(0, budget // 4), depth + 1) for value in item[:12]]
+        if len(item) > 12:
+            result.append({"_truncated_items": len(item) - 12})
+        return result
+    return item
+
+
+def _page_envelope(data: dict[str, Any], offset: int, next_offset: int | None,
+                   limit: int, max_bytes: int, total: int, clipped: bool = False) -> dict[str, Any]:
+    return {
+        "schema_version": 1,
+        "data": data,
+        "pagination": {
+            "offset": offset,
+            "next_offset": next_offset,
+            "continuation_token": str(next_offset) if next_offset is not None else None,
+            "limit": limit,
+            "max_bytes": max_bytes,
+            "total": total,
+            "truncated": clipped or next_offset is not None,
+        },
+    }
+
+
+def _paginate(value: Any, args: dict[str, Any]) -> dict[str, Any]:
+    limit = args.get("limit", 25)
+    if "continuation_token" in args:
+        token = args["continuation_token"]
+        if not isinstance(token, str) or not token.isdigit():
+            raise ValueError("continuation_token must be a decimal item offset")
+        offset = int(token)
+        if "offset" in args:
+            raise ValueError("continuation_token and offset are mutually exclusive")
+    else:
+        offset = args.get("offset", 0)
+    max_bytes = args.get("max_bytes", 16384)
+    if any(isinstance(item, bool) or not isinstance(item, int) for item in (limit, offset, max_bytes)):
+        raise ValueError("limit, offset, and max_bytes must be integers")
+    if not 1 <= limit <= 100 or offset < 0 or not 256 <= max_bytes <= 65536:
+        raise ValueError("pagination bounds are invalid")
+    if not isinstance(value, dict):
+        raise ValueError("pagination requires an object")
+    items = []
+    for key in sorted(value):
+        item = value[key]
+        if isinstance(item, list):
+            if not item:
+                items.append((f"{key}[]", []))
+            else:
+                items.extend((f"{key}[{index}]", entry) for index, entry in enumerate(item))
+        else:
+            items.append((key, item))
+    if offset > len(items):
+        raise ValueError("pagination offset exceeds total items")
+    page = {}
+    index = offset
+    clipped = False
+    while index < len(items) and len(page) < limit:
+        key, item = items[index]
+        next_offset = index + 1 if index + 1 < len(items) else None
+        overhead = _encoded_size(_page_envelope(page, offset, next_offset, limit,
+                                                max_bytes, len(items), clipped))
+        item_budget = max(0, max_bytes - overhead)
+        candidate = {**page, key: item}
+        if _encoded_size(_page_envelope(candidate, offset, next_offset, limit,
+                                         max_bytes, len(items), clipped)) <= max_bytes:
+            page = candidate
+            index += 1
+            continue
+        if page:
+            break
+        for budget in (item_budget, 64, 0):
+            bounded = _bounded_item(item, budget)
+            candidate = {key: bounded}
+            if _encoded_size(_page_envelope(candidate, offset, next_offset, limit,
+                                             max_bytes, len(items), True)) <= max_bytes:
+                page = candidate
+                clipped = True
+                index += 1
+                break
+        else:
+            raise ValueError("max_bytes is too small for an item")
+    return _page_envelope(page, offset, index if index < len(items) else None,
+                          limit, max_bytes, len(items), clipped)
+
+
 def tool_inspect_project(args: dict[str, Any]) -> str:
     path = args.get("path")
     if not isinstance(path, str) or not path.strip():
         raise ValueError("path is required")
-    return json.dumps(inspect_project(path), ensure_ascii=False, indent=1)
+    result = _paginate(inspect_project(path), args)
+    return json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+
+
+def tool_guide_build_project(args: dict[str, Any]) -> str:
+    path = args.get("path")
+    if not isinstance(path, str) or not path.strip():
+        raise ValueError("path is required")
+    registry = json.loads((DATA / "build_recipes.json").read_text(encoding="utf-8"))
+    inventory = json.loads((DATA / "inventory.json").read_text(encoding="utf-8"))
+    adapters = json.loads((DATA / "adapters.json").read_text(encoding="utf-8"))
+    result = _paginate(guide_build_project(path, registry, inventory, adapters), args)
+    return json.dumps(result, ensure_ascii=False, separators=(",", ":"))
 
 
 TASK_PROFILE_SCHEMA = json.loads((DATA / "task_profile.schema.json").read_text(encoding="utf-8"))
@@ -185,11 +313,56 @@ TASK_PROFILE_SCHEMA = json.loads((DATA / "task_profile.schema.json").read_text(e
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 
 
+_PAGINATION_PROPERTIES = {
+    "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 25,
+              "description": "Maximum number of top-level fields or array entries per page."},
+    "offset": {"type": "integer", "minimum": 0, "default": 0,
+               "description": "Zero-based flattened item offset; use continuation_token for subsequent pages."},
+    "continuation_token": {"type": "string", "pattern": "^[0-9]+$",
+                           "description": "Opaque decimal item offset returned by pagination."},
+    "max_bytes": {"type": "integer", "minimum": 256, "maximum": 65536, "default": 16384,
+                  "description": "Maximum approximate JSON data budget; individual strings are clipped with truncation metadata."},
+}
+_JSON_OBJECT: dict[str, Any] = {"type": "object", "additionalProperties": True}
+_PAGINATION_SCHEMA = {
+    "type": "object",
+    "description": "Page bounds for this result. Repeat limit and max_bytes with continuation_token; tokens are decimal item offsets. Items are bounded and may be lossy only when too large for max_bytes.",
+    "properties": {
+        "offset": {"type": "integer", "minimum": 0},
+        "next_offset": {"type": ["integer", "null"], "minimum": 0},
+        "continuation_token": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 100},
+        "max_bytes": {"type": "integer", "minimum": 256, "maximum": 65536},
+        "total": {"type": "integer", "minimum": 0},
+        "truncated": {"type": "boolean"},
+    },
+    "required": ["offset", "next_offset", "continuation_token", "limit", "max_bytes", "total", "truncated"],
+    "additionalProperties": False,
+}
+_PAGED_OUTPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "schema_version": {"type": "integer", "const": 1},
+        "data": {"type": "object", "additionalProperties": True,
+                 "description": "Up to limit top-level items. Lists are flattened as name[index]; an empty list is one name[] item."},
+        "pagination": _PAGINATION_SCHEMA,
+    },
+    "required": ["schema_version", "data", "pagination"],
+    "additionalProperties": False,
+}
+_JSON_OUTPUT_SCHEMA = {
+    "type": "object",
+    "description": "The tool's documented JSON result object.",
+    "additionalProperties": True,
+    "required": [],
+}
 TOOLS = {
- "inspect_project": (tool_inspect_project, {"description": "Read fixed root manifests and lockfiles for Rust, Python, and TypeScript. No project code runs.",
-  "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}}, "required": ["path"]}}),
+ "inspect_project": (tool_inspect_project, {"description": "Read fixed root manifests and lockfiles for Rust, Python, and TypeScript. No project code runs. Optional pagination returns bounded valid JSON with total, truncation, and continuation metadata.",
+  "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}, **_PAGINATION_PROPERTIES}, "required": ["path"]}}),
  "plan_build": (tool_plan_build, {"description": "Return a curated build plan and checks for the caller to execute. No commands run. The digest is SHA-256 of the UTF-8 bytes of digest_content, the complete recipe as JSON.",
   "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"recipe_id": {"type": "string", "enum": ["python-api", "typescript-web", "rust-cli"]}}, "required": ["recipe_id"]}}),
+ "guide_build_project": (tool_guide_build_project, {"description": "Suggest evidence-linked tools and fixed caller-executed checks for an existing Rust, Python, or TypeScript project. Does not create or overwrite files, execute commands, or establish tool availability or compatibility.",
+  "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}, **_PAGINATION_PROPERTIES}, "required": ["path"]}}),
  "search_index": (tool_search_index, {"annotations": READ_ONLY,"description": "Search canonical identities, aliases, extensions, source IDs, package IDs, and linked tools.",
   "inputSchema": {"type": "object", "properties": {"query": {"type": "string"}, "offset": {"type": "integer", "default": 0}, "limit": {"type": "integer", "default": 25}}, "required": ["query"]}}),
  "list_shelf": (tool_list_shelf, {"annotations": READ_ONLY,"description": "Page through the source union or filter by source coverage and recorded tooling.",
@@ -200,6 +373,9 @@ TOOLS = {
  "compare_candidates": (tool_compare_candidates, {"description": "Compare stack IDs against one structured task profile, including failed and unknown constraints.", "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"candidate_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "task_profile": TASK_PROFILE_SCHEMA}, "required": ["candidate_ids", "task_profile"]}}),
  "get_suitability_evidence": (tool_get_suitability_evidence, {"description": "Return documented suitability claims and evidence for a canonical language ID.", "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"language_id": {"type": "string"}, "capability": {"type": "string"}}, "required": ["language_id"]}}),
 }
+TOOLS = {name: (function, {**spec,
+                          "outputSchema": _PAGED_OUTPUT_SCHEMA if name in {"inspect_project", "guide_build_project"} else _JSON_OUTPUT_SCHEMA})
+         for name, (function, spec) in TOOLS.items()}
 
 
 def respond(msg_id: Any, result: Any = None, error: Any = None) -> dict[str, Any]:
@@ -257,7 +433,12 @@ def handle(msg: dict[str, Any]) -> dict[str, Any] | None:
             return respond(msg_id, error={"code": -32602, "message": "invalid params: arguments must be an object"})
         try:
             text = TOOLS[name][0](arguments)
-            return respond(msg_id, {"content": [{"type": "text", "text": text}], "isError": False})
+            result = {"content": [{"type": "text", "text": text}], "isError": False}
+            try:
+                result["structuredContent"] = json.loads(text)
+            except json.JSONDecodeError:
+                pass
+            return respond(msg_id, result)
         except (ValueError, KeyError, OSError, TypeError) as exc:
             return respond(msg_id, {"content": [{"type": "text", "text": str(exc)}], "isError": True})
     return respond(msg_id, error={"code": -32601, "message": f"method not found: {method}"})

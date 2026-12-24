@@ -9,6 +9,12 @@ from unittest import mock
 from mcp.project_inspector import _read_root_file, inspect_project
 
 
+def run_stdio(requests):
+    return subprocess.run([sys.executable, "-m", "mcp.server"],
+        input="".join(json.dumps(request) + "\n" for request in requests),
+        capture_output=True, text=True, cwd=Path(__file__).parents[1], check=False)
+
+
 class ProjectInspectorTests(unittest.TestCase):
     def setUp(self):
         self.temporary_directory = tempfile.TemporaryDirectory()
@@ -353,16 +359,16 @@ version = "0.28.1"
         self.assertEqual(completed.returncode, 0, completed.stderr)
         responses = [json.loads(line) for line in completed.stdout.splitlines()]
         self.assertEqual(len(responses), 2)
-        inspection = json.loads(responses[0]["result"]["content"][0]["text"])
+        inspection = json.loads(responses[0]["result"]["content"][0]["text"])["data"]
         self.assertEqual(responses[0]["result"]["isError"], False)
-        message = inspection["manifests"][0]["error"]
+        message = inspection["manifests[0]"]["error"]
         self.assertIn(message, {"invalid manifest syntax or encoding", "manifest root must be an object"})
-        self.assertEqual(inspection["manifests"], [
-            {"path": "package.json", "status": "invalid", "error": message}
-        ])
-        self.assertEqual(inspection["errors"], [
-            {"path": "package.json", "message": message}
-        ])
+        self.assertEqual(inspection["manifests[0]"], {
+            "path": "package.json", "status": "invalid", "error": message}
+        )
+        self.assertEqual(inspection["errors[0]"], {
+            "path": "package.json", "message": message}
+        )
         self.assertEqual(responses[1], {"jsonrpc": "2.0", "id": 2, "result": {}})
 
     def test_deep_toml_manifest_is_invalid_and_stdio_continues(self):
@@ -381,14 +387,14 @@ version = "0.28.1"
         self.assertEqual(completed.returncode, 0, completed.stderr)
         responses = [json.loads(line) for line in completed.stdout.splitlines()]
         self.assertEqual(len(responses), 2)
-        inspection = json.loads(responses[0]["result"]["content"][0]["text"])
+        inspection = json.loads(responses[0]["result"]["content"][0]["text"])["data"]
         self.assertEqual(responses[0]["result"]["isError"], False)
-        self.assertEqual(inspection["manifests"], [
-            {"path": "pyproject.toml", "status": "invalid", "error": "invalid manifest syntax or encoding"}
-        ])
-        self.assertEqual(inspection["errors"], [
-            {"path": "pyproject.toml", "message": "invalid manifest syntax or encoding"}
-        ])
+        self.assertEqual(inspection["manifests[0]"], {
+            "path": "pyproject.toml", "status": "invalid", "error": "invalid manifest syntax or encoding"}
+        )
+        self.assertEqual(inspection["errors[0]"], {
+            "path": "pyproject.toml", "message": "invalid manifest syntax or encoding"}
+        )
         self.assertEqual(responses[1], {"jsonrpc": "2.0", "id": 2, "result": {}})
 
     def test_scalar_lockfile_is_invalid_instead_of_crashing(self):
@@ -962,13 +968,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
         responses = [json.loads(line) for line in completed.stdout.splitlines()]
         self.assertEqual(len(responses), 2)
         self.assertFalse(responses[0]["result"]["isError"])
-        inspection = json.loads(responses[0]["result"]["content"][0]["text"])
-        self.assertEqual(inspection["resolved_dependencies"], [
+        inspection = json.loads(responses[0]["result"]["content"][0]["text"])["data"]
+        self.assertEqual(inspection["resolved_dependencies[0]"],
             {"ecosystem": "cargo", "name": "valid", "version": "1", "source": "Cargo.lock:package"}
-        ])
+        )
+        unknowns = [value for key, value in inspection.items() if key.startswith("unknowns[")]
+        offset = json.loads(responses[0]["result"]["content"][0]["text"])["pagination"]["next_offset"]
+        while offset is not None:
+            follow_up = run_stdio([{"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {
+                "name": "inspect_project", "arguments": {"path": str(self.root), "offset": offset,
+                    "limit": 25, "max_bytes": 16384}}}])
+            page = json.loads(json.loads(follow_up.stdout)["result"]["content"][0]["text"])
+            unknowns.extend(value for key, value in page["data"].items() if key.startswith("unknowns["))
+            offset = page["pagination"]["next_offset"]
         for unknown in ("runtimes.rust", "runtimes.node", "resolved_dependencies.cargo.Cargo.lock:package",
                         "resolved_dependencies.pypi.uv.lock:package"):
-            self.assertIn(unknown, inspection["unknowns"])
+            self.assertIn(unknown, unknowns)
         self.assertEqual(responses[1], {"jsonrpc": "2.0", "id": 2, "result": {}})
 
     def test_stdio_process_reports_invalid_documents_and_continues(self):
@@ -988,9 +1003,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
         self.assertEqual(completed.returncode, 0, completed.stderr)
         responses = [json.loads(line) for line in completed.stdout.splitlines()]
         self.assertEqual(len(responses), 2)
-        inspection = json.loads(responses[0]["result"]["content"][0]["text"])
+        inspection = json.loads(responses[0]["result"]["content"][0]["text"])["data"]
         self.assertEqual(responses[0]["result"]["isError"], False)
-        self.assertEqual([row["path"] for row in inspection["errors"]], ["package.json", "Cargo.lock"])
+        self.assertEqual([inspection[f"errors[{index}]"]["path"] for index in range(2)], ["package.json", "Cargo.lock"])
         self.assertEqual(responses[1], {"jsonrpc": "2.0", "id": 2, "result": {}})
 
     def test_cli_escapes_unpaired_surrogates_and_roundtrips_unicode(self):

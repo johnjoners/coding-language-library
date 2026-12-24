@@ -267,6 +267,63 @@ def _open_root(path: str | os.PathLike[str]) -> int:
         raise ValueError("project root must be an accessible, non-symlink directory") from None
 
 
+def _cargo_lock_matches(documents: dict[str, Any]) -> bool:
+    manifest = documents.get("Cargo.toml")
+    lock = documents.get("Cargo.lock")
+    if not isinstance(manifest, dict) or not isinstance(lock, dict):
+        return False
+    package = manifest.get("package")
+    entries = lock.get("package")
+    if not isinstance(entries, list):
+        return False
+    if isinstance(package, dict):
+        name, version = package.get("name"), package.get("version")
+        if not isinstance(name, str) or not isinstance(version, str):
+            return False
+        return any(isinstance(entry, dict) and entry.get("name") == name
+                   and entry.get("version") == version and "source" not in entry
+                   for entry in entries)
+    # Member names and versions live in member manifests, which are outside the
+    # fixed inspection allowlist. A member path and inherited version are not
+    # proof that a lock package belongs to this workspace.
+    return False
+
+
+def _typescript_root_package(documents: dict[str, Any]) -> dict[str, Any] | None:
+    manifest = documents.get("package.json")
+    lock = documents.get("package-lock.json")
+    if not isinstance(manifest, dict) or not isinstance(lock, dict):
+        return None
+    packages = lock.get("packages")
+    if not isinstance(packages, dict):
+        return None
+    root_lock = packages.get("")
+    root_package = packages.get("node_modules/typescript")
+    if not isinstance(root_lock, dict) or not isinstance(root_package, dict):
+        return None
+    declarations = {}
+    for source, document in (("package.json", manifest), ("package-lock.json", root_lock)):
+        for group in ("dependencies", "devDependencies", "optionalDependencies"):
+            values = document.get(group, {})
+            if isinstance(values, dict) and isinstance(values.get("typescript"), str):
+                declarations[f"{source}:{group}"] = values["typescript"]
+    manifest_specs = {spec for source, spec in declarations.items() if source.startswith("package.json:")}
+    root_specs = {spec for source, spec in declarations.items() if source.startswith("package-lock.json:")}
+    if not manifest_specs or manifest_specs != root_specs or len(manifest_specs) != 1:
+        return None
+    version = root_package.get("version")
+    if not isinstance(version, str) or not version.strip():
+        return None
+    spec = next(iter(manifest_specs))
+    if spec.startswith("npm:"):
+        if spec != f"npm:typescript@{version}" or root_package.get("name") != "typescript":
+            return None
+    elif root_package.get("name") not in (None, "typescript") or spec != version:
+        return None
+    return {"version": version, "source": "package-lock.json:packages.node_modules/typescript",
+            "root_declarations": declarations}
+
+
 def inspect_project(path: str | os.PathLike[str]) -> dict[str, Any]:
     """Return project evidence from a fixed allowlist of root files."""
     root_fd = _open_root(path)
@@ -440,7 +497,9 @@ def inspect_project(path: str | os.PathLike[str]) -> dict[str, Any]:
             "existing_project": {"languages": sorted(languages), "frameworks": []},
             "manifests": manifests,
             "lockfiles": lockfiles,
-            "package_managers": sorted({_LOCKFILE_MANAGERS[row["path"]] for row in lockfiles if row["present"] and row["status"] == "read"}),
+            "typescript_root_package": _typescript_root_package(documents),
+        "cargo_lock_matches_manifest": _cargo_lock_matches(documents),
+        "package_managers": sorted({_LOCKFILE_MANAGERS[row["path"]] for row in lockfiles if row["present"] and row["status"] == "read"}),
             "declared_runtimes": sorted(runtimes, key=lambda row: row["ecosystem"]),
             "dependencies": dependencies,
             "resolved_dependencies": resolved,
