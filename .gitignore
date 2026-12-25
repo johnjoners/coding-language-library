@@ -13,3 +13,10 @@ __pycache__/
 !.env.example
 
 architecture/*.delivery.json
+
+# Archify run receipts (absolute local paths)
+architecture/*.browser-check.json
+architecture/*.finalize.json
+architecture/*.finalize-summary.json
+architecture/*.delivery.json
+architecture/*.delivery-pending.json

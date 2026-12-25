@@ -8,7 +8,7 @@ from typing import Any
 
 
 MAX_RESULTS = 20
-TASK_KINDS = {"api", "cli", "web"}
+TASK_KINDS = {"api", "cli", "web", "batch"}
 CAPABILITY_STATUSES = {"supported", "supported_with_conditions", "unsupported", "unknown"}
 VERIFICATION_STATUSES = {"catalogue_only", "source_documented", "environment_checked", "project_tested"}
 RANK_WEIGHTS = {
@@ -134,7 +134,7 @@ def _validate_task(task: dict[str, Any]) -> None:
     if "task_kind" in task:
         task_kind = task["task_kind"]
         if not isinstance(task_kind, str) or task_kind not in TASK_KINDS:
-            raise ValueError("task_profile.task_kind must be api, cli, or web")
+            raise ValueError("task_profile.task_kind must be api, cli, web, or batch")
     allowed = {"task", "task_kind", "existing_project", "target", "requirements", "priorities", "team_experience", "unknowns"}
     extra = set(task) - allowed
     if extra:

@@ -6,7 +6,7 @@
   "required": ["task"],
   "properties": {
     "task": {"type": "string", "pattern": "\\S"},
-    "task_kind": {"type": "string", "enum": ["api", "cli", "web"]},
+    "task_kind": {"type": "string", "enum": ["api", "cli", "web", "batch"]},
     "existing_project": {
       "type": "object",
       "additionalProperties": false,
