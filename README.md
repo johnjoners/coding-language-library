@@ -90,7 +90,7 @@ Supply a structured profile using `data/task_profile.schema.json`. The matcher r
 
 ## Refresh and monitoring
 
-A weekly workflow checks sources and opens a pull request when snapshots change. To check and rebuild locally:
+A weekly workflow checks sources, verifies changed snapshots, and merges a refresh pull request when GitHub allows it. To check and rebuild locally:
 
 ```sh
 uv run --locked --group catalog python scripts/monitor_sources.py

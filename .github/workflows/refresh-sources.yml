@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   check-and-propose:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     permissions:
       contents: write
       pull-requests: write
@@ -38,22 +39,31 @@ jobs:
           python scripts/build_inventory.py
           python scripts/verify_inventory.py
           python -m unittest discover -s tests -v
-      - name: Open or update review pull request
+      - name: Open and merge refresh pull request
         if: steps.monitor.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git switch -C automated/source-refresh
+          branch="automated/source-refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data
           if git diff --cached --quiet; then exit 0; fi
           git diff --cached --check
           git commit -m 'Refresh upstream language snapshots'
-          git fetch origin automated/source-refresh:refs/remotes/origin/automated/source-refresh || true
-          git push --force-with-lease origin automated/source-refresh
-          if ! gh pr view automated/source-refresh --json number >/dev/null 2>&1; then
-            gh pr create --base main --head automated/source-refresh \
-              --title 'Refresh upstream language snapshots' \
-              --body 'Review source revisions, catalogue changes, unresolved joins, and source terms before merging.'
+          head_sha=$(git rev-parse HEAD)
+          git push origin "HEAD:refs/heads/$branch"
+          pr=$(gh pr create --base main --head "$branch" \
+            --title 'Refresh upstream language snapshots' \
+            --body 'Source snapshots rebuilt and verified by the refresh workflow.')
+          gh pr merge "$pr" --squash --match-head-commit "$head_sha"
+          state=$(gh pr view "$pr" --json state --jq .state)
+          if [ "$state" != MERGED ]; then
+            echo "Pull request is $state, not merged; leaving branch in place." >&2
+            exit 1
+          fi
+          remote_sha=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -n "$remote_sha" ]; then
+            git push --force-with-lease="refs/heads/$branch:$head_sha" origin ":refs/heads/$branch"
           fi
