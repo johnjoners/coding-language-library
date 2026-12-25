@@ -19,9 +19,9 @@ records retain source IDs and the matching rule. Exact identifiers, exact page
 links, exact names, and source-published aliases are used; ambiguous matches are
 kept separate and counted in `data/unresolved_matches.json`.
 
-## Review cycle
+## Refresh cycle
 
-A weekly workflow checks conditional HTTP validators, source content digests, page revisions, and Wikidata entity digests. If any source content changes, it harvests Wikipedia as a supplemental seed, rebuilds snapshots, runs tests, and opens a pull request from `automated/source-refresh`. Review data changes, counts, unresolved joins, and license notices before merging. The workflow stops on check failure and never merges to `main`; unchanged content leaves snapshots untouched.
+A weekly workflow checks conditional HTTP validators, source content digests, page revisions, and Wikidata entity digests. If a source changes, it harvests Wikipedia as a supplemental seed, rebuilds snapshots, verifies them, and runs tests. It opens and merges a pull request from a unique `automated/source-refresh-*` branch, then deletes the branch. A failed check or blocked merge stops the workflow; a failed merge leaves the pull request and branch in place. Unchanged content leaves snapshots untouched.
 
 For a manual refresh:
 
