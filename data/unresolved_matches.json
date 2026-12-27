@@ -1,8 +1,18 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T22:39:37+00:00",
- "count": 243,
+ "generated_at": "2026-12-27T02:13:17+00:00",
+ "count": 244,
  "matches": [
+  {
+   "method": "exact-name-or-published-alias",
+   "key": "kcl",
+   "candidates": [
+    "github_linguist:1052003890",
+    "pldb:kcl",
+    "pldb:kcl-config"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
   {
    "method": "exact-name-or-published-alias",
    "key": "ada95",
@@ -77,16 +87,6 @@
     "pldb:inform"
    ],
    "reason": "ambiguous-crosswalk"
-  },
-  {
-   "method": "exact-name-or-published-alias",
-   "key": "apex",
-   "candidates": [
-    "github_linguist:17",
-    "wikidata:Q109315314",
-    "wikidata:Q130472061"
-   ],
-   "reason": "ambiguous-exact-name"
   },
   {
    "method": "exact-name-or-published-alias",
@@ -706,16 +706,6 @@
   },
   {
    "method": "exact-name-or-published-alias",
-   "key": "luau",
-   "candidates": [
-    "github_linguist:365050359",
-    "wikidata:Q112119439",
-    "wikidata:Q137596074"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
-   "method": "exact-name-or-published-alias",
    "key": "tcsh",
    "candidates": [
     "github_linguist:368",
@@ -1120,6 +1110,15 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "holyc",
+   "candidates": [
+    "github_linguist:928121743",
+    "wikidata:Q22709094"
+   ],
+   "reason": "same-source-collision"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "ecl",
    "candidates": [
     "github_linguist:93",
@@ -1140,11 +1139,22 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "mint",
+   "candidates": [
+    "github_linguist:968740319",
+    "pldb:mint",
+    "pldb:mint-2013"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "q",
    "candidates": [
     "github_linguist:970539067",
     "pldb:q",
-    "pldb:q-equational-programming-language"
+    "pldb:q-equational-programming-language",
+    "pldb:q-urbach"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -1205,16 +1215,6 @@
     "pldb:amiga-e",
     "pldb:e",
     "wikidata:Q2658244"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
-   "method": "exact-name-or-published-alias",
-   "key": "apex",
-   "candidates": [
-    "pldb:apex",
-    "wikidata:Q109315314",
-    "wikidata:Q130472061"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -1643,6 +1643,15 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "holyc",
+   "candidates": [
+    "pldb:holyc",
+    "wikidata:Q22709094"
+   ],
+   "reason": "same-source-collision"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "hpgl",
    "candidates": [
     "pldb:hp-gl",
@@ -1737,6 +1746,16 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "l",
+   "candidates": [
+    "pldb:l",
+    "pldb:l-lang",
+    "wikidata:Q3820572"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "lindenscriptinglanguage",
    "candidates": [
     "pldb:linden-scripting-language",
@@ -1772,16 +1791,6 @@
     "pldb:livescript",
     "wikidata:Q16963446",
     "wikidata:Q6309506"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
-   "method": "exact-name-or-published-alias",
-   "key": "luau",
-   "candidates": [
-    "pldb:luau",
-    "wikidata:Q112119439",
-    "wikidata:Q137596074"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -1883,6 +1892,16 @@
     "pldb:monkey",
     "wikidata:Q1040272",
     "wikidata:Q143419"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
+   "key": "nil",
+   "candidates": [
+    "pldb:nil",
+    "pldb:nil-lang",
+    "wikidata:Q6954329"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -2064,6 +2083,7 @@
    "candidates": [
     "pldb:q",
     "pldb:q-equational-programming-language",
+    "pldb:q-urbach",
     "wikidata:Q7265635",
     "wikidata:Q7265638"
    ],
@@ -2193,6 +2213,7 @@
    "key": "snap",
    "candidates": [
     "pldb:snap",
+    "pldb:snapscript",
     "wikidata:Q1002996",
     "wikidata:Q85798397"
    ],
@@ -2292,6 +2313,7 @@
    "key": "tom",
    "candidates": [
     "pldb:tom",
+    "pldb:tom-2026",
     "wikidata:Q7424115",
     "wikidata:Q7670997"
    ],
@@ -2366,16 +2388,6 @@
     "wikidata:Q795929"
    ],
    "reason": "same-source-collision"
-  },
-  {
-   "method": "exact-name-or-published-alias",
-   "key": "xprofan",
-   "candidates": [
-    "pldb:xprofan",
-    "wikidata:Q141642778",
-    "wikidata:Q2597563"
-   ],
-   "reason": "ambiguous-exact-name"
   },
   {
    "method": "exact-name-or-published-alias",
