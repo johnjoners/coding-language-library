@@ -36,4 +36,6 @@ def plan_build(recipe_id, registry):
     }
     if "tool_routes" in recipe:
         plan["tool_routes"] = recipe["tool_routes"]
+    if "stack_id" in recipe:
+        plan["stack_id"] = recipe["stack_id"]
     return plan

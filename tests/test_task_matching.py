@@ -151,7 +151,13 @@ class TaskMatchingTests(unittest.TestCase):
         self.assertTrue(profiles["stacks"])
         for stack in profiles["stacks"]:
             self.assertIn(stack["language_id"], language_ids)
-            self.assertEqual(stack["verification_status"], "source_documented")
+            self.assertIn(stack["verification_status"],
+                          {"source_documented", "environment_checked"})
+            if stack["verification_status"] == "environment_checked":
+                # Raised only where a recorded recipe exercised the stack in a Linux container.
+                measured = [c for c in stack["capabilities"].values() if c["status"] == "supported"
+                            and any("build recipe" in e["applies_to"] for e in c["evidence"])]
+                self.assertTrue(measured, stack["id"])
             for claim_data in stack["capabilities"].values():
                 for source in claim_data.get("evidence", []):
                     self.assertTrue(source["source_url"].startswith("https://"))

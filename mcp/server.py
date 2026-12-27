@@ -40,6 +40,14 @@ def load_suitability_profiles() -> dict[str, Any]:
     return json.loads((DATA / "suitability_profiles.json").read_text(encoding="utf-8"))
 
 
+def load_build_recipes() -> dict[str, Any]:
+    return json.loads((DATA / "build_recipes.json").read_text(encoding="utf-8"))
+
+
+def load_recipe_measurements() -> dict[str, Any]:
+    return json.loads((DATA / "recipe_measurements.json").read_text(encoding="utf-8"))
+
+
 def norm(value: str) -> str:
     return "".join(ch for ch in value.casefold() if ch.isalnum() or ch in "+#")
 
@@ -154,13 +162,28 @@ def tool_check_tools(args: dict[str, Any]) -> str:
         "executables": checked}, ensure_ascii=False, indent=1)
 
 
+def _attach_recipe_references(rows: list[dict[str, Any]]) -> None:
+    registry = load_build_recipes()
+    by_stack: dict[str, list[dict[str, str]]] = {}
+    for recipe in registry.get("recipes", []):
+        stack_id = recipe.get("stack_id")
+        if not stack_id:
+            continue
+        plan = plan_build(recipe["id"], registry)
+        by_stack.setdefault(stack_id, []).append({"recipe_id": recipe["id"], "digest": plan["digest"]})
+    for row in rows:
+        row["recipe_references"] = by_stack.get(row["candidate"]["stack_id"], [])
+
+
 def tool_recommend_stack(args: dict[str, Any]) -> str:
     result = recommend_stack(args.get("task_profile", {}), load_suitability_profiles(), args.get("limit", 5))
+    _attach_recipe_references(result)
     return json.dumps({"recommendations": result}, ensure_ascii=False, indent=1)
 
 
 def tool_compare_candidates(args: dict[str, Any]) -> str:
     result = compare_candidates(args.get("candidate_ids", []), args.get("task_profile", {}), load_suitability_profiles())
+    _attach_recipe_references(result)
     return json.dumps({"comparisons": result}, ensure_ascii=False, indent=1)
 
 
@@ -169,9 +192,29 @@ def tool_get_suitability_evidence(args: dict[str, Any]) -> str:
     return json.dumps(result, ensure_ascii=False, indent=1)
 
 
+def _measurement_reference(measurement: dict[str, Any]) -> dict[str, Any]:
+    """Bounded evidence view; raw logs and package inventories stay in the data file."""
+    return {key: measurement[key] for key in (
+        "recipe_id", "recipe_digest", "measurement_status", "environment", "toolchain_versions",
+        "version_scope", "workloads", "limitations")}
+
+
+def _attach_measurements(plan: dict[str, Any], registry: dict[str, Any]) -> dict[str, Any]:
+    measurements = load_recipe_measurements().get("measurements", [])
+    matching = [m for m in measurements if m.get("recipe_id") == plan["recipe_id"]
+                and m.get("recipe_digest") == plan["digest"]]
+    plan["measurement_references"] = [_measurement_reference(m) for m in matching]
+    stale = sum(1 for m in measurements if m.get("recipe_id") == plan["recipe_id"]
+                and m.get("recipe_digest") != plan["digest"])
+    if stale:
+        plan["stale_measurement_note"] = f"{stale} recorded measurement(s) no longer match this recipe digest; rerun scripts/measure_recipes.py."
+    return plan
+
+
 def tool_plan_build(args: dict[str, Any]) -> str:
-    registry = json.loads((DATA / "build_recipes.json").read_text(encoding="utf-8"))
-    return json.dumps(plan_build(args.get("recipe_id", ""), registry), ensure_ascii=False, indent=1)
+    registry = load_build_recipes()
+    plan = _attach_measurements(plan_build(args.get("recipe_id", ""), registry), registry)
+    return json.dumps(plan, ensure_ascii=False, indent=1)
 
 
 def _encoded_size(value: Any) -> int:
@@ -360,7 +403,7 @@ TOOLS = {
  "inspect_project": (tool_inspect_project, {"description": "Read fixed root manifests and lockfiles for Rust, Python, and TypeScript. No project code runs. Optional pagination returns bounded valid JSON with total, truncation, and continuation metadata.",
   "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}, **_PAGINATION_PROPERTIES}, "required": ["path"]}}),
  "plan_build": (tool_plan_build, {"description": "Return a curated build plan and checks for the caller to execute. No commands run. The digest is SHA-256 of the UTF-8 bytes of digest_content, the complete recipe as JSON.",
-  "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"recipe_id": {"type": "string", "enum": ["python-api", "typescript-web", "rust-cli"]}}, "required": ["recipe_id"]}}),
+  "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"recipe_id": {"type": "string", "enum": ["python-api", "typescript-web", "rust-cli", "go-api", "java-api"]}}, "required": ["recipe_id"]}}),
  "guide_build_project": (tool_guide_build_project, {"description": "Suggest evidence-linked tools and fixed caller-executed checks for an existing Rust, Python, or TypeScript project. Does not create or overwrite files, execute commands, or establish tool availability or compatibility.",
   "annotations": READ_ONLY, "inputSchema": {"type": "object", "properties": {"path": {"type": "string", "minLength": 1}, **_PAGINATION_PROPERTIES}, "required": ["path"]}}),
  "search_index": (tool_search_index, {"annotations": READ_ONLY,"description": "Search canonical identities, aliases, extensions, source IDs, package IDs, and linked tools.",

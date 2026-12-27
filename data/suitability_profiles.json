@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "curated_at": "2026-11-19",
+  "curated_at": "2026-12-24",
   "stacks": [
     {
       "id": "python-fastapi-psycopg",
@@ -10,6 +10,8 @@
       "frameworks": ["FastAPI", "Psycopg 3"],
       "runtime": "Python 3",
       "verification_status": "source_documented",
+      "task_kinds": ["api"],
+      "reasons": ["Fixed API exemplar; another task kind would require a different candidate, not imply a language limitation."],
       "capabilities": {
         "integration.http": {
           "status": "supported",
@@ -21,8 +23,8 @@
           "conditions": ["Add and configure the Psycopg 3 adapter; compatibility depends on the selected package extras and deployment."],
           "evidence": [{"source_url": "https://www.psycopg.org/psycopg3/docs/", "checked_at": "2026-11-19", "applies_to": "Psycopg 3 documentation"}]
         },
-        "platform.linux": {"status": "unknown", "evidence": []},
-        "deployment.container": {"status": "unknown", "evidence": []},
+        "platform.linux": {"status": "supported_with_conditions", "conditions": ["Documentation covers a runtime, image, or example, not this exact stack in every version and configuration; build and test the complete stack in the target image."], "evidence": [{"source_url": "https://github.com/docker-library/python", "checked_at": "2026-12-24", "applies_to": "Official Python Linux images; the python-api recipe ran on one but does not include Psycopg 3"}]},
+        "deployment.container": {"status": "supported_with_conditions", "conditions": ["Documentation covers a runtime, image, or example, not this exact stack in every version and configuration; build and test the complete stack in the target image."], "evidence": [{"source_url": "https://github.com/docker-library/python", "checked_at": "2026-12-24", "applies_to": "Official Python Linux images; the python-api recipe ran on one but does not include Psycopg 3"}]},
         "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
         "dependencies.native": {"status": "unknown", "evidence": []}
       },
@@ -37,12 +39,14 @@
       "framework": "net/http",
       "frameworks": ["net/http", "pgx"],
       "runtime": "Go toolchain",
-      "verification_status": "source_documented",
+      "verification_status": "environment_checked",
+      "task_kinds": ["api"],
+      "reasons": ["Fixed API exemplar; another task kind would require a different candidate, not imply a language limitation."],
       "capabilities": {
         "integration.http": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://pkg.go.dev/net/http", "checked_at": "2026-11-19", "applies_to": "Go standard library documentation"}]},
         "integration.postgresql": {"status": "supported_with_conditions", "conditions": ["Add and configure pgx."], "evidence": [{"source_url": "https://github.com/jackc/pgx", "checked_at": "2026-11-19", "applies_to": "pgx documentation"}]},
-        "platform.linux": {"status": "unknown", "evidence": []},
-        "deployment.container": {"status": "unknown", "evidence": []},
+        "platform.linux": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://docs.docker.com/get-started/docker-overview/", "checked_at": "2026-12-24", "applies_to": "build recipe go-api: this stack built, passed its HTTP test, and queried PostgreSQL from a Linux container on linux/arm64 (Go 1.27.5, pgx v5.13.0); other images, versions, and architectures are not covered"}]},
+        "deployment.container": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://docs.docker.com/get-started/docker-overview/", "checked_at": "2026-12-24", "applies_to": "build recipe go-api: this stack built, passed its HTTP test, and queried PostgreSQL from a Linux container on linux/arm64 (Go 1.27.5, pgx v5.13.0); other images, versions, and architectures are not covered"}]},
         "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
         "dependencies.native": {"status": "supported_with_conditions", "value": "not_required", "conditions": ["pgx describes its driver as pure Go; avoid adding dependencies that require cgo."], "evidence": [{"source_url": "https://github.com/jackc/pgx", "checked_at": "2026-11-19", "applies_to": "pgx driver documentation"}]}
       },
@@ -58,11 +62,13 @@
       "frameworks": ["Node.js HTTP", "node-postgres"],
       "runtime": "Node.js",
       "verification_status": "source_documented",
+      "task_kinds": ["api"],
+      "reasons": ["Fixed API exemplar; another task kind would require a different candidate, not imply a language limitation."],
       "capabilities": {
         "integration.http": {"status": "supported_with_conditions", "conditions": ["TypeScript output must run on Node.js."], "evidence": [{"source_url": "https://nodejs.org/api/http.html", "checked_at": "2026-11-19", "applies_to": "Node.js HTTP API documentation"}]},
         "integration.postgresql": {"status": "supported_with_conditions", "conditions": ["Add and configure node-postgres."], "evidence": [{"source_url": "https://node-postgres.com/", "checked_at": "2026-11-19", "applies_to": "node-postgres documentation"}]},
-        "platform.linux": {"status": "unknown", "evidence": []},
-        "deployment.container": {"status": "unknown", "evidence": []},
+        "platform.linux": {"status": "supported_with_conditions", "conditions": ["Documentation covers a runtime, image, or example, not this exact stack in every version and configuration; build and test the complete stack in the target image."], "evidence": [{"source_url": "https://github.com/nodejs/docker-node", "checked_at": "2026-12-24", "applies_to": "Official Node.js Linux images; the TypeScript HTTP server and node-postgres are not covered"}]},
+        "deployment.container": {"status": "supported_with_conditions", "conditions": ["Documentation covers a runtime, image, or example, not this exact stack in every version and configuration; build and test the complete stack in the target image."], "evidence": [{"source_url": "https://github.com/nodejs/docker-node", "checked_at": "2026-12-24", "applies_to": "Official Node.js Linux images; the TypeScript HTTP server and node-postgres are not covered"}]},
         "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
         "dependencies.native": {"status": "unknown", "evidence": []}
       },
@@ -78,11 +84,13 @@
       "frameworks": ["Axum", "SQLx"],
       "runtime": "Rust toolchain",
       "verification_status": "source_documented",
+      "task_kinds": ["api"],
+      "reasons": ["Fixed API exemplar; another task kind would require a different candidate, not imply a language limitation."],
       "capabilities": {
         "integration.http": {"status": "supported_with_conditions", "conditions": ["Configure the Axum service and async runtime."], "evidence": [{"source_url": "https://docs.rs/axum/latest/axum/", "checked_at": "2026-11-19", "applies_to": "Axum crate documentation"}]},
         "integration.postgresql": {"status": "supported_with_conditions", "conditions": ["Enable SQLx PostgreSQL and runtime features and configure a driver."], "evidence": [{"source_url": "https://docs.rs/sqlx/latest/sqlx/", "checked_at": "2026-11-19", "applies_to": "SQLx crate documentation"}]},
-        "platform.linux": {"status": "unknown", "evidence": []},
-        "deployment.container": {"status": "unknown", "evidence": []},
+        "platform.linux": {"status": "supported_with_conditions", "conditions": ["Documentation covers a runtime, image, or example, not this exact stack in every version and configuration; build and test the complete stack in the target image."], "evidence": [{"source_url": "https://doc.rust-lang.org/rustc/platform-support.html", "checked_at": "2026-12-24", "applies_to": "Rust Tier 1 Linux targets x86_64-unknown-linux-gnu and aarch64-unknown-linux-gnu; Axum and SQLx are not covered"}]},
+        "deployment.container": {"status": "supported_with_conditions", "conditions": ["Documentation covers a runtime, image, or example, not this exact stack in every version and configuration; build and test the complete stack in the target image."], "evidence": [{"source_url": "https://docs.docker.com/get-started/docker-overview/", "checked_at": "2026-12-24", "applies_to": "Docker containers as the unit for shipping and running an application; this Rust stack was not built into an image"}]},
         "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
         "dependencies.native": {"status": "unknown", "evidence": []}
       },
@@ -97,18 +105,83 @@
       "framework": "Spring Boot and pgJDBC",
       "frameworks": ["Spring Boot", "pgJDBC"],
       "runtime": "JVM",
-      "verification_status": "source_documented",
+      "verification_status": "environment_checked",
+      "task_kinds": ["api"],
+      "reasons": ["Fixed API exemplar; another task kind would require a different candidate, not imply a language limitation."],
       "capabilities": {
         "integration.http": {"status": "supported_with_conditions", "conditions": ["Include Spring Web and configure the service."], "evidence": [{"source_url": "https://spring.io/guides/gs/rest-service", "checked_at": "2026-11-19", "applies_to": "Spring REST service guide"}]},
         "integration.postgresql": {"status": "supported_with_conditions", "conditions": ["Add the PostgreSQL JDBC driver and configure a data source."], "evidence": [{"source_url": "https://jdbc.postgresql.org/documentation/", "checked_at": "2026-11-19", "applies_to": "pgJDBC documentation"}]},
-        "platform.linux": {"status": "unknown", "evidence": []},
-        "deployment.container": {"status": "unknown", "evidence": []},
+        "platform.linux": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://docs.docker.com/get-started/docker-overview/", "checked_at": "2026-12-24", "applies_to": "build recipe java-api: this stack built, passed its HTTP test, and queried PostgreSQL from a Linux container on linux/arm64 (Temurin 21.0.13.1, Spring Boot 3.5.16, pgJDBC 42.7.15); other images, versions, and architectures are not covered"}]},
+        "deployment.container": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://docs.docker.com/get-started/docker-overview/", "checked_at": "2026-12-24", "applies_to": "build recipe java-api: this stack built, passed its HTTP test, and queried PostgreSQL from a Linux container on linux/arm64 (Temurin 21.0.13.1, Spring Boot 3.5.16, pgJDBC 42.7.15); other images, versions, and architectures are not covered"}]},
         "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
         "dependencies.native": {"status": "supported_with_conditions", "value": "not_required", "conditions": ["pgJDBC is a pure Java Type 4 driver; this does not establish the requirements of other dependencies."], "evidence": [{"source_url": "https://jdbc.postgresql.org/documentation/", "checked_at": "2026-11-19", "applies_to": "pgJDBC documentation"}]}
       },
       "preference_signals": {},
       "tradeoffs": ["The service runs on a JVM; runtime memory has not been measured in this profile."],
       "next_validation": "Build and test the service, PostgreSQL integration, and container memory use in the target environment."
+    },
+    {
+      "id": "rust-clap-cli",
+      "language_id": "wikidata:Q575650",
+      "language_name": "Rust",
+      "framework": "clap",
+      "frameworks": ["clap"],
+      "runtime": "Rust toolchain",
+      "verification_status": "source_documented",
+      "task_kinds": ["cli"],
+      "reasons": ["Fixed CLI exemplar; exclusion of other kinds is not a language limitation."],
+      "capabilities": {
+        "platform.linux": {"status": "unknown", "evidence": []},
+        "deployment.container": {"status": "unknown", "evidence": []},
+        "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
+        "dependencies.native": {"status": "unknown", "evidence": []},
+        "use_case.cli": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://docs.rs/clap/latest/clap/_derive/_tutorial/", "checked_at": "2026-12-24", "applies_to": "clap derive CLI tutorial"}]}
+      },
+      "preference_signals": {},
+      "tradeoffs": ["The derive API requires the clap derive feature."],
+      "next_validation": "Build and exercise the CLI on the target platform."
+    },
+    {
+      "id": "python-pandas-batch",
+      "language_id": "wikidata:Q28865",
+      "language_name": "Python",
+      "framework": "pandas",
+      "frameworks": ["pandas"],
+      "runtime": "Python 3",
+      "verification_status": "source_documented",
+      "task_kinds": ["batch"],
+      "reasons": ["Fixed tabular batch exemplar; exclusion of other kinds is not a language limitation."],
+      "capabilities": {
+        "platform.linux": {"status": "unknown", "evidence": []},
+        "deployment.container": {"status": "unknown", "evidence": []},
+        "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
+        "dependencies.native": {"status": "unknown", "evidence": []},
+        "use_case.batch": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://pandas.pydata.org/docs/user_guide/10min.html", "checked_at": "2026-12-24", "applies_to": "pandas tabular processing and CSV input/output"}]}
+      },
+      "preference_signals": {},
+      "tradeoffs": ["In-memory tabular processing; data sizes beyond memory are not covered."],
+      "next_validation": "Run the batch job on representative data in the target environment."
+    },
+    {
+      "id": "typescript-vite-static",
+      "language_id": "wikidata:Q978185",
+      "language_name": "TypeScript",
+      "framework": "Vite",
+      "frameworks": ["Vite"],
+      "runtime": "Browser; Node.js build tooling",
+      "verification_status": "source_documented",
+      "task_kinds": ["web"],
+      "reasons": ["Fixed static frontend exemplar; exclusion of other kinds is not a language limitation."],
+      "capabilities": {
+        "platform.linux": {"status": "unknown", "evidence": []},
+        "deployment.container": {"status": "unknown", "evidence": []},
+        "resources.memory_peak_mb": {"status": "unknown", "evidence": []},
+        "dependencies.native": {"status": "unknown", "evidence": []},
+        "use_case.web": {"status": "supported", "conditions": [], "evidence": [{"source_url": "https://vite.dev/guide/static-deploy", "checked_at": "2026-12-24", "applies_to": "Vite static deployment"}]}
+      },
+      "preference_signals": {},
+      "tradeoffs": ["The build step needs Node.js; the output is static files that a host must serve."],
+      "next_validation": "Build the site and serve the output on the target host."
     }
   ]
 }

@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "data" / "build_recipes.json"
-EXPECTED_IDS = {"python-api", "typescript-web", "rust-cli"}
+EXPECTED_IDS = {"python-api", "typescript-web", "rust-cli", "go-api", "java-api"}
 REQUIRED_RECIPE_FIELDS = {
     "id",
     "language",
@@ -34,7 +34,7 @@ class BuildRecipeRegistryTests(unittest.TestCase):
         self.assertEqual(registry["schema_version"], 1)
         self.assertEqual(set(registry), {"schema_version", "recipes"})
         self.assertEqual({recipe["id"] for recipe in registry["recipes"]}, EXPECTED_IDS)
-        self.assertEqual(len(registry["recipes"]), 3)
+        self.assertEqual(len(registry["recipes"]), 5)
         for recipe in registry["recipes"]:
             self.assertTrue(REQUIRED_RECIPE_FIELDS <= set(recipe))
 
@@ -45,6 +45,8 @@ class BuildRecipeRegistryTests(unittest.TestCase):
             "python-api": "Python",
             "typescript-web": "TypeScript",
             "rust-cli": "Rust",
+            "go-api": "Go",
+            "java-api": "Java",
         }
         for recipe in load_registry()["recipes"]:
             self.assertIn(recipe["language_id"], languages)
@@ -60,6 +62,12 @@ class BuildRecipeRegistryTests(unittest.TestCase):
                 "src/main.ts", "src/message.ts", "src/message.test.ts",
             },
             "rust-cli": {"Cargo.toml", "src/main.rs"},
+            "go-api": {"go.mod", "main.go", "main_test.go"},
+            "java-api": {
+                "pom.xml", "src/main/java/dev/recipe/api/ApiApplication.java",
+                "src/main/java/dev/recipe/api/HealthController.java",
+                "src/test/java/dev/recipe/api/ApiApplicationTests.java",
+            },
         }
         for recipe in load_registry()["recipes"]:
             self.assertEqual(set(recipe["files"]), expected_files[recipe["id"]])
@@ -75,6 +83,8 @@ class BuildRecipeRegistryTests(unittest.TestCase):
             "python-api": ["install", "test"],
             "typescript-web": ["install", "typecheck", "test", "build"],
             "rust-cli": ["build", "test", "run"],
+            "go-api": ["install", "test"],
+            "java-api": ["install", "test"],
         }
         for recipe in load_registry()["recipes"]:
             self.assertEqual([check["id"] for check in recipe["checks"]], expected_checks[recipe["id"]])
@@ -107,6 +117,11 @@ class BuildRecipeRegistryTests(unittest.TestCase):
                 "Vitest": "5.1.2",
             },
             "rust-cli": {"Cargo": "1.100.0", "rustc": "1.100.0", "rust-version": ">=1.85"},
+            "go-api": {"Go": "1.27.5", "pgx": "v5.13.0"},
+            "java-api": {
+                "Java": "Temurin 21.0.13.1+2", "Maven": "3.9.16",
+                "Spring Boot": "3.5.16", "pgJDBC": "42.7.15",
+            },
         }
         for recipe in load_registry()["recipes"]:
             requirements = recipe["version_requirements"]
@@ -120,6 +135,8 @@ class BuildRecipeRegistryTests(unittest.TestCase):
             "python-api": "fastapi.tiangolo.com",
             "typescript-web": {"vite.dev", "vitest.dev", "www.typescriptlang.org"},
             "rust-cli": "doc.rust-lang.org",
+            "go-api": "pkg.go.dev",
+            "java-api": {"docs.spring.io", "jdbc.postgresql.org"},
         }
         for recipe in load_registry()["recipes"]:
             self.assertGreaterEqual(len(recipe["source_urls"]), 2)
@@ -144,6 +161,8 @@ class BuildRecipeRegistryTests(unittest.TestCase):
             "python-api": {"language_server": "pyright", "formatter": "black"},
             "typescript-web": {"language_server": "typescript-language-server", "formatter": "prettier"},
             "rust-cli": {"language_server": "rust-analyzer", "formatter": "rustfmt"},
+            "go-api": {"language_server": "gopls", "formatter": "gofmt"},
+            "java-api": {"language_server": "jdtls", "formatter": "google-java-format"},
         }
         tested_pairs = {
             (adapter["name"], adapter["verification"]["package"])
@@ -166,7 +185,7 @@ class BuildRecipeRegistryTests(unittest.TestCase):
                     self.assertIsNone(route["adapter"])
                     self.assertEqual(route["adapter_pair_status"], "not_applicable")
                     self.assertIn("not recorded", route["evidence"])
-                self.assertTrue(expected_name in tools[recipe["language_id"]] or expected_name == "rustfmt")
+                self.assertTrue(expected_name in tools[recipe["language_id"]] or expected_name in {"rustfmt", "gopls", "gofmt"})
 
     @unittest.skipUnless(shutil.which("uv"), "uv is required for the opt-in execution test")
     @unittest.skipUnless(os.environ.get("RECIPE_RUN_NETWORK_CHECKS") == "1", "network execution is opt-in")

@@ -2,7 +2,171 @@
   "schema_version": 1,
   "recipes": [
     {
+      "id": "go-api",
+      "language": "Go",
+      "language_id": "pldb:go",
+      "task_kind": "api",
+      "stack_id": "go-net-http-pgx",
+      "description": "Go net/http JSON API with pgx PostgreSQL access, a real loopback HTTP test, and an opt-in PostgreSQL query test.",
+      "version_requirements": {
+        "tested": {
+          "Go": "1.27.5",
+          "pgx": "v5.13.0"
+        },
+        "compatibility_scope": "Only Go 1.27.5, pgx v5.13.0, and PostgreSQL 18.3 on linux/arm64 are project-tested; go.mod selects language version 1.27.0 but other Go and PostgreSQL versions are not compatibility claims."
+      },
+      "source_urls": [
+        {
+          "url": "https://pkg.go.dev/net/http",
+          "applies_to": "HTTP ServeMux method patterns, handlers, and the loopback HTTP server test"
+        },
+        {
+          "url": "https://pkg.go.dev/github.com/jackc/pgx/v5/pgxpool",
+          "applies_to": "PostgreSQL pool construction, Ping, and QueryRow usage"
+        },
+        {
+          "url": "https://pkg.go.dev/net/http/httptest",
+          "applies_to": "Real loopback HTTP endpoint testing with httptest.Server"
+        }
+      ],
+      "files": {
+        "go.mod": "module recipe-go-api\n\ngo 1.27.0\n\nrequire github.com/jackc/pgx/v5 v5.13.0\n",
+        "main.go": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"log\"\n\t\"net/http\"\n\t\"os\"\n\t\"time\"\n\n\t\"github.com/jackc/pgx/v5/pgxpool\"\n)\n\ntype server struct {\n\tdb *pgxpool.Pool\n}\n\nfunc (s server) routes() http.Handler {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"GET /health\", func(w http.ResponseWriter, _ *http.Request) {\n\t\twriteJSON(w, http.StatusOK, map[string]string{\"status\": \"ok\"})\n\t})\n\tmux.HandleFunc(\"GET /database\", func(w http.ResponseWriter, r *http.Request) {\n\t\tctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)\n\t\tdefer cancel()\n\t\tif s.db == nil {\n\t\t\twriteJSON(w, http.StatusServiceUnavailable, map[string]string{\"status\": \"database not configured\"})\n\t\t\treturn\n\t\t}\n\t\tif err := s.db.Ping(ctx); err != nil {\n\t\t\twriteJSON(w, http.StatusServiceUnavailable, map[string]string{\"status\": \"database unavailable\"})\n\t\t\treturn\n\t\t}\n\t\twriteJSON(w, http.StatusOK, map[string]string{\"status\": \"database ok\"})\n\t})\n\treturn mux\n}\n\nfunc writeJSON(w http.ResponseWriter, status int, value any) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(status)\n\tif err := json.NewEncoder(w).Encode(value); err != nil {\n\t\tlog.Printf(\"encode response: %v\", err)\n\t}\n}\n\nfunc main() {\n\tvar db *pgxpool.Pool\n\tif databaseURL := os.Getenv(\"DATABASE_URL\"); databaseURL != \"\" {\n\t\tvar err error\n\t\tdb, err = pgxpool.New(context.Background(), databaseURL)\n\t\tif err != nil {\n\t\t\tlog.Fatal(err)\n\t\t}\n\t\tdefer db.Close()\n\t}\n\tlog.Fatal(http.ListenAndServe(\":8080\", (server{db: db}).routes()))\n}\n",
+        "main_test.go": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"os\"\n\t\"testing\"\n\n\t\"github.com/jackc/pgx/v5/pgxpool\"\n)\n\nfunc TestHealthOverHTTP(t *testing.T) {\n\tts := httptest.NewServer((server{}).routes())\n\tdefer ts.Close()\n\n\tresponse, err := http.Get(ts.URL + \"/health\")\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer response.Body.Close()\n\tif response.StatusCode != http.StatusOK {\n\t\tt.Fatalf(\"status = %d, want %d\", response.StatusCode, http.StatusOK)\n\t}\n\tvar body map[string]string\n\tif err := json.NewDecoder(response.Body).Decode(&body); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif body[\"status\"] != \"ok\" {\n\t\tt.Fatalf(\"body = %v, want status ok\", body)\n\t}\n}\n\nfunc TestPostgreSQLConnection(t *testing.T) {\n\tdatabaseURL := os.Getenv(\"DATABASE_URL\")\n\tif databaseURL == \"\" {\n\t\tt.Skip(\"DATABASE_URL is not set; PostgreSQL integration was not exercised\")\n\t}\n\tctx := context.Background()\n\tdb, err := pgxpool.New(ctx, databaseURL)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tdefer db.Close()\n\tvar answer int\n\tif err := db.QueryRow(ctx, \"SELECT 1\").Scan(&answer); err != nil {\n\t\tt.Fatal(err)\n\t}\n\tif answer != 1 {\n\t\tt.Fatalf(\"SELECT 1 = %d, want 1\", answer)\n\t}\n}\n"
+      },
+      "checks": [
+        {
+          "id": "install",
+          "argv": [
+            "go",
+            "mod",
+            "tidy"
+          ],
+          "purpose": "Resolve the exact pgx import graph and write go.sum; network access is required for an uncached install and offline execution succeeds only when the module cache is already complete.",
+          "network": true,
+          "prerequisites": [
+            "Go 1.27.5",
+            "Access to the Go module proxy and source hosts for an uncached install"
+          ]
+        },
+        {
+          "id": "test",
+          "argv": [
+            "go",
+            "test",
+            "-mod=readonly",
+            "./..."
+          ],
+          "purpose": "Run the loopback HTTP test and PostgreSQL SELECT 1 test when DATABASE_URL is set; offline dependency mode does not disable network access to PostgreSQL, and without DATABASE_URL the PostgreSQL test is skipped.",
+          "network": false,
+          "prerequisites": [
+            "Successful install check",
+            "Complete Go module cache for offline execution",
+            "Optional DATABASE_URL for a caller-authorized disposable PostgreSQL service"
+          ]
+        }
+      ],
+      "tool_routes": {
+        "language_server": {
+          "name": "gopls",
+          "adapter": "mcp-language-server",
+          "adapter_pair_status": "not_tested",
+          "evidence": "gopls is the Go language server candidate, but it is not recorded for the pldb:go inventory entry or for this project; the mcp-language-server pairing is not recorded in adapters.json."
+        },
+        "formatter": {
+          "name": "gofmt",
+          "adapter": null,
+          "adapter_pair_status": "not_applicable",
+          "evidence": "gofmt is the standard Go formatter candidate; it is not recorded for the pldb:go inventory entry and formatter execution is not recorded for this recipe."
+        }
+      }
+    },
+    {
+      "id": "java-api",
+      "language": "Java",
+      "language_id": "wikidata:Q251",
+      "task_kind": "api",
+      "stack_id": "java-spring-boot-pgjdbc",
+      "description": "Spring Boot JSON API with direct pgJDBC PostgreSQL access, a real random-port HTTP test, and an opt-in JDBC query test.",
+      "version_requirements": {
+        "tested": {
+          "Java": "Temurin 21.0.13.1+2",
+          "Maven": "3.9.16",
+          "Spring Boot": "3.5.16",
+          "pgJDBC": "42.7.15"
+        },
+        "compatibility_scope": "Only Temurin 21.0.13.1+2, Maven 3.9.16, Spring Boot 3.5.16, pgJDBC 42.7.15, and PostgreSQL 18.3 on linux/arm64 are project-tested; other Java, Maven, Spring, and PostgreSQL versions are not compatibility claims."
+      },
+      "source_urls": [
+        {
+          "url": "https://docs.spring.io/spring-boot/3.5/tutorial/first-application/index.html",
+          "applies_to": "Spring Boot application construction and Maven project setup"
+        },
+        {
+          "url": "https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html",
+          "applies_to": "Random-port Spring Boot tests and real HTTP requests with TestRestTemplate"
+        },
+        {
+          "url": "https://jdbc.postgresql.org/documentation/use/",
+          "applies_to": "JDBC URL configuration, DriverManager connections, and SQL queries"
+        }
+      ],
+      "files": {
+        "pom.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.springframework.boot</groupId>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>3.5.16</version>\n    <relativePath/>\n  </parent>\n  <groupId>dev.recipe</groupId>\n  <artifactId>recipe-java-api</artifactId>\n  <version>0.1.0</version>\n  <properties>\n    <java.version>21</java.version>\n    <postgresql.version>42.7.15</postgresql.version>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-web</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.postgresql</groupId>\n      <artifactId>postgresql</artifactId>\n      <version>${postgresql.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-test</artifactId>\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-maven-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n",
+        "src/main/java/dev/recipe/api/ApiApplication.java": "package dev.recipe.api;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class ApiApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(ApiApplication.class, args);\n    }\n}\n",
+        "src/main/java/dev/recipe/api/HealthController.java": "package dev.recipe.api;\n\nimport java.sql.Connection;\nimport java.sql.DriverManager;\nimport java.sql.SQLException;\nimport java.util.Map;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class HealthController {\n    @GetMapping(\"/health\")\n    public Map<String, String> health() {\n        return Map.of(\"status\", \"ok\");\n    }\n\n    @GetMapping(\"/database\")\n    public ResponseEntity<Map<String, String>> database() {\n        String url = System.getenv(\"DATABASE_URL\");\n        if (url == null || url.isBlank()) {\n            return ResponseEntity.status(503).body(Map.of(\"status\", \"database not configured\"));\n        }\n        try (Connection connection = DriverManager.getConnection(\n                url,\n                System.getenv().getOrDefault(\"DATABASE_USER\", \"recipe\"),\n                System.getenv().getOrDefault(\"DATABASE_PASSWORD\", \"recipe\"))) {\n            return ResponseEntity.ok(Map.of(\"status\", connection.isValid(5) ? \"database ok\" : \"database unavailable\"));\n        } catch (SQLException error) {\n            return ResponseEntity.status(503).body(Map.of(\"status\", \"database unavailable\"));\n        }\n    }\n}\n",
+        "src/test/java/dev/recipe/api/ApiApplicationTests.java": "package dev.recipe.api;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\nimport java.sql.Connection;\nimport java.sql.DriverManager;\nimport java.sql.ResultSet;\nimport java.sql.Statement;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport org.springframework.boot.test.web.client.TestRestTemplate;\nimport org.springframework.http.ResponseEntity;\n\n@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)\nclass ApiApplicationTests {\n    @Autowired\n    private TestRestTemplate http;\n\n    @Test\n    void healthOverRealHttpServer() {\n        ResponseEntity<Health> response = http.getForEntity(\"/health\", Health.class);\n\n        assertThat(response.getStatusCode().value()).isEqualTo(200);\n        assertThat(response.getBody()).isEqualTo(new Health(\"ok\"));\n    }\n\n    @Test\n    void postgresqlConnection() throws Exception {\n        String url = System.getenv(\"DATABASE_URL\");\n        org.junit.jupiter.api.Assumptions.assumeTrue(\n                url != null && !url.isBlank(),\n                \"DATABASE_URL is not set; PostgreSQL integration was not exercised\");\n        try (Connection connection = DriverManager.getConnection(\n                        url,\n                        System.getenv().getOrDefault(\"DATABASE_USER\", \"recipe\"),\n                        System.getenv().getOrDefault(\"DATABASE_PASSWORD\", \"recipe\"));\n                Statement statement = connection.createStatement();\n                ResultSet result = statement.executeQuery(\"SELECT 1\")) {\n            assertThat(result.next()).isTrue();\n            assertThat(result.getInt(1)).isEqualTo(1);\n        }\n    }\n\n    record Health(String status) {}\n}\n"
+      },
+      "checks": [
+        {
+          "id": "install",
+          "argv": [
+            "mvn",
+            "--batch-mode",
+            "test"
+          ],
+          "purpose": "Resolve and execute the complete Maven test lifecycle, including the real embedded-server HTTP test; network access is required for an uncached install and offline execution succeeds only when every required artifact and plugin is already cached.",
+          "network": true,
+          "prerequisites": [
+            "Temurin 21.0.13.1+2",
+            "Maven 3.9.16",
+            "Access to Maven Central for an uncached install"
+          ]
+        },
+        {
+          "id": "test",
+          "argv": [
+            "mvn",
+            "--batch-mode",
+            "--offline",
+            "test"
+          ],
+          "purpose": "Run the real embedded-server HTTP test and JDBC SELECT 1 test when DATABASE_URL is set; offline Maven dependency mode does not disable network access to PostgreSQL, and without DATABASE_URL the PostgreSQL test is skipped.",
+          "network": false,
+          "prerequisites": [
+            "Successful install check with a complete Maven cache",
+            "Optional DATABASE_URL, DATABASE_USER, and DATABASE_PASSWORD for a caller-authorized disposable PostgreSQL service"
+          ]
+        }
+      ],
+      "tool_routes": {
+        "language_server": {
+          "name": "jdtls",
+          "adapter": "mcp-language-server",
+          "adapter_pair_status": "not_tested",
+          "evidence": "jdtls is a Java route in the inventory, but the mcp-language-server and jdtls pairing is not recorded for this project in adapters.json."
+        },
+        "formatter": {
+          "name": "google-java-format",
+          "adapter": null,
+          "adapter_pair_status": "not_applicable",
+          "evidence": "google-java-format is a Java route in the inventory; formatter execution is not recorded for this recipe."
+        }
+      }
+    },
+    {
       "id": "python-api",
+      "stack_id": "python-fastapi-psycopg",
       "language": "Python",
       "language_id": "wikidata:Q28865",
       "task_kind": "api",
@@ -35,17 +199,34 @@
       "checks": [
         {
           "id": "install",
-          "argv": ["uv", "sync", "--python", "3.11.16"],
+          "argv": [
+            "uv",
+            "sync",
+            "--python",
+            "3.11.16"
+          ],
           "purpose": "Create an isolated environment and resolve the three exact direct dependency pins.",
           "network": true,
-          "prerequisites": ["uv 0.11.28", "Python 3.11.16", "Access to PyPI for an uncached install"]
+          "prerequisites": [
+            "uv 0.11.28",
+            "Python 3.11.16",
+            "Access to PyPI for an uncached install"
+          ]
         },
         {
           "id": "test",
-          "argv": ["uv", "run", "--frozen", "pytest", "-q"],
+          "argv": [
+            "uv",
+            "run",
+            "--frozen",
+            "pytest",
+            "-q"
+          ],
           "purpose": "Exercise GET /health through FastAPI TestClient without opening a network socket.",
           "network": false,
-          "prerequisites": ["Successful install check"]
+          "prerequisites": [
+            "Successful install check"
+          ]
         }
       ],
       "tool_routes": {
@@ -65,6 +246,7 @@
     },
     {
       "id": "typescript-web",
+      "stack_id": "typescript-vite-static",
       "language": "TypeScript",
       "language_id": "wikidata:Q978185",
       "task_kind": "web",
@@ -108,31 +290,55 @@
       "checks": [
         {
           "id": "install",
-          "argv": ["npm", "install"],
+          "argv": [
+            "npm",
+            "install"
+          ],
           "purpose": "Install the exact direct development dependency pins and generate a lockfile.",
           "network": true,
-          "prerequisites": ["Node.js 26.8.1", "npm 11.19.0", "Access to the npm registry for an uncached install"]
+          "prerequisites": [
+            "Node.js 26.8.1",
+            "npm 11.19.0",
+            "Access to the npm registry for an uncached install"
+          ]
         },
         {
           "id": "typecheck",
-          "argv": ["npm", "run", "typecheck"],
+          "argv": [
+            "npm",
+            "run",
+            "typecheck"
+          ],
           "purpose": "Type-check browser and test modules without emitting JavaScript.",
           "network": false,
-          "prerequisites": ["Successful install check"]
+          "prerequisites": [
+            "Successful install check"
+          ]
         },
         {
           "id": "test",
-          "argv": ["npm", "test"],
+          "argv": [
+            "npm",
+            "test"
+          ],
           "purpose": "Run the greeting unit test once with Vitest.",
           "network": false,
-          "prerequisites": ["Successful install check"]
+          "prerequisites": [
+            "Successful install check"
+          ]
         },
         {
           "id": "build",
-          "argv": ["npm", "run", "build"],
+          "argv": [
+            "npm",
+            "run",
+            "build"
+          ],
           "purpose": "Bundle index.html and its TypeScript module graph into dist for static hosting.",
           "network": false,
-          "prerequisites": ["Successful install check"]
+          "prerequisites": [
+            "Successful install check"
+          ]
         }
       ],
       "tool_routes": {
@@ -152,6 +358,7 @@
     },
     {
       "id": "rust-cli",
+      "stack_id": "rust-clap-cli",
       "language": "Rust",
       "language_id": "wikidata:Q575650",
       "task_kind": "cli",
@@ -185,24 +392,51 @@
       "checks": [
         {
           "id": "build",
-          "argv": ["cargo", "build", "--offline"],
+          "argv": [
+            "cargo",
+            "build",
+            "--offline"
+          ],
           "purpose": "Generate the dependency-free lockfile and compile the CLI using the installed Rust toolchain.",
           "network": false,
-          "prerequisites": ["Cargo 1.100.0", "rustc 1.100.0"]
+          "prerequisites": [
+            "Cargo 1.100.0",
+            "rustc 1.100.0"
+          ]
         },
         {
           "id": "test",
-          "argv": ["cargo", "test", "--locked", "--offline"],
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--offline"
+          ],
           "purpose": "Compile and run the greeting unit test without fetching dependencies.",
           "network": false,
-          "prerequisites": ["Cargo 1.100.0", "rustc 1.100.0", "Cargo.lock generated"]
+          "prerequisites": [
+            "Cargo 1.100.0",
+            "rustc 1.100.0",
+            "Cargo.lock generated"
+          ]
         },
         {
           "id": "run",
-          "argv": ["cargo", "run", "--locked", "--offline", "--", "reader"],
+          "argv": [
+            "cargo",
+            "run",
+            "--locked",
+            "--offline",
+            "--",
+            "reader"
+          ],
           "purpose": "Run the compiled CLI and print Hello, reader! to standard output.",
           "network": false,
-          "prerequisites": ["Cargo 1.100.0", "rustc 1.100.0", "Cargo.lock generated"]
+          "prerequisites": [
+            "Cargo 1.100.0",
+            "rustc 1.100.0",
+            "Cargo.lock generated"
+          ]
         }
       ],
       "tool_routes": {

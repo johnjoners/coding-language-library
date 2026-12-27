@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from mcp import server
+from mcp.build_plans import plan_build
 
 
 class ProjectGuidanceToolTests(unittest.TestCase):
@@ -99,7 +100,7 @@ version = "9.2.0"
 
         self.assertEqual(stack["language_evidence"], ["pyproject.toml:project.dependencies"] * 2)
         self.assertEqual(stack["recipe_reference"]["recipe_id"], "python-api")
-        self.assertEqual(stack["recipe_reference"]["digest"], "sha256:cc9dc964648fc38cb92523bcbf1d7953f31b8542b3dba2682da6536f0288c064")
+        self.assertEqual(stack["recipe_reference"]["digest"], plan_build("python-api", json.loads((server.DATA / "build_recipes.json").read_text(encoding="utf-8")))["digest"])
         self.assertNotIn("files", stack["recipe_reference"])
         self.assertTrue(stack["tool_routes"]["formatter"]["source_urls"])
         self.assertTrue(all(source["applies_to"] == "Catalogued formatter package"
