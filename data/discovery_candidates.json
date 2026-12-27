@@ -14,7 +14,7 @@
   }
  },
  "revision": 1391317625,
- "retrieved_at": "2026-12-21T22:38:47+00:00",
+ "retrieved_at": "2026-12-27T02:12:45+00:00",
  "entries": [
   {
    "name": "A.NET (A#/A sharp)",
@@ -2254,8 +2254,9 @@
    "name": "HolyC",
    "article": "https://en.wikipedia.org/wiki/TempleOS%23HolyC",
    "section": "H",
-   "status": "linked",
+   "status": "ambiguous",
    "inventory_ids": [
+    "pldb:holyc",
     "wikidata:Q22709094"
    ]
   },
@@ -3030,11 +3031,9 @@
    "name": "Luau",
    "article": "https://en.wikipedia.org/wiki/Luau_%28programming_language%29",
    "section": "L",
-   "status": "ambiguous",
+   "status": "linked",
    "inventory_ids": [
-    "pldb:luau",
-    "wikidata:Q112119439",
-    "wikidata:Q137596074"
+    "wikidata:Q112119439"
    ]
   },
   {
@@ -5156,6 +5155,7 @@
    "status": "ambiguous",
    "inventory_ids": [
     "pldb:snap",
+    "pldb:snapscript",
     "wikidata:Q1002996",
     "wikidata:Q85798397"
    ]
@@ -5563,6 +5563,7 @@
    "status": "ambiguous",
    "inventory_ids": [
     "pldb:tom",
+    "pldb:tom-2026",
     "wikidata:Q7424115",
     "wikidata:Q7670997"
    ]
