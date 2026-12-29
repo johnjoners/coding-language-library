@@ -1,53 +1,53 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T02:13:17+00:00",
+ "generated_at": "2026-12-29T00:13:06+00:00",
  "sources": {
   "pldb": {
-   "etag": "\"6b303f54-b385ad\"",
-   "last_modified": "Sat, 26 Dec 2026 22:27:32 GMT",
-   "sha256": "46cd98ae5f5b82dcecf9c55c27e18855a3c08351904c9f409f534d734f13c283",
-   "records": 5324,
-   "programming_languages": 3617,
-   "retrieved_at": "2026-12-27T02:12:46+00:00"
+   "etag": "\"6b32c87b-b3c194\"",
+   "last_modified": "Mon, 28 Dec 2026 20:37:15 GMT",
+   "sha256": "21abe14c0f78eb93a29f9da774da4b27cffa58d078ad0a1476a2511552f9ab9f",
+   "records": 5327,
+   "programming_languages": 3620,
+   "retrieved_at": "2026-12-29T00:12:29+00:00"
   },
   "wikidata": {
-   "items": 1975,
-   "requested_ids": 1976,
+   "items": 1971,
+   "requested_ids": 1972,
    "missing_ids": [
     "Q137924569"
    ],
-   "qid_digest": "3714fa6b17c375e19265749d4bc746125f74bf77db994ba1e6f6a7987445ffb4",
-   "revision_digest": "b7d49e852aacf343761f910f5a79c07fb1886aca8ada81f650c77038efcff1de",
-   "retrieved_at": "2026-12-27T02:13:16+00:00",
-   "query_sha256": "3714fa6b17c375e19265749d4bc746125f74bf77db994ba1e6f6a7987445ffb4",
-   "modified_digest": "a473293375faff0e1bccc29eef35c6ea79a4bf7a6b341e0d69b71ba657ce5152"
+   "qid_digest": "fcba3d110174a83bfd6831ec91baad810586c7bd1b4543800c5e9a896f7162b5",
+   "revision_digest": "296b694cef157e34fd96c60602b66d80e1bcb08a68915c2b051c27d078156bd7",
+   "retrieved_at": "2026-12-29T00:13:05+00:00",
+   "query_sha256": "fcba3d110174a83bfd6831ec91baad810586c7bd1b4543800c5e9a896f7162b5",
+   "modified_digest": "9b3c14be39f63df95ecd8ab6c9a2aa0eab1bccd2351009ab862f400d4ba2585a"
   },
   "github_linguist": {
    "etag": "\"3f4678446d9e285a8733d80be87b2afb504449845a8db876ad53302a0848f6c4\"",
    "sha256": "bd94f41e98cbba24ccd0aa4349fa785a908e0a00dafdca878b14ba3d14f2b0ef",
    "entries": 869,
    "programming_languages": 589,
-   "retrieved_at": "2026-12-27T02:13:16+00:00"
+   "retrieved_at": "2026-12-29T00:13:05+00:00"
   },
   "mason_registry": {
-   "etag": "\"0x8DF63787879A147\"",
-   "last_modified": "Sat, 26 Dec 2026 17:48:37 GMT",
-   "sha256": "f523db1a5f6bc6baabd5fce0738d0bae57e25a7bb4c95f7335407bde945a9e2b",
+   "etag": "\"0x8DF64F5E22CAE5A\"",
+   "last_modified": "Mon, 28 Dec 2026 15:18:53 GMT",
+   "sha256": "ba54de060f311b067a89382b15776f93cfc8ff717a69a6b0516980758616a205",
    "packages": 608,
-   "retrieved_at": "2026-12-27T02:13:16+00:00"
+   "retrieved_at": "2026-12-29T00:13:05+00:00"
   },
   "homebrew": {
-   "etag": "\"6b307220-1f623cc\"",
-   "last_modified": "Sun, 27 Dec 2026 02:04:16 GMT",
-   "sha256": "ada6f65db605fcb0e3976226d6ceec8033e9ac5e2f31394b184eda70e8891bc0",
-   "formulae": 8804,
-   "retrieved_at": "2026-12-27T02:13:17+00:00"
+   "etag": "\"6b32f7e8-1f547bb\"",
+   "last_modified": "Mon, 28 Dec 2026 23:59:36 GMT",
+   "sha256": "7b17d0855fd46b7def4ea9a05284c99ae6f2c5b7895856a7a619ea35dba2209d",
+   "formulae": 8811,
+   "retrieved_at": "2026-12-29T00:13:06+00:00"
   },
   "wikipedia_seed": {
-   "revision": 1391317625,
-   "retrieved_at": "2026-12-27T02:12:45+00:00",
+   "revision": 1393671812,
+   "retrieved_at": "2026-12-29T00:12:29+00:00",
    "entries": 671,
-   "sha256": "f9a7276c683db8179809a1a7e8276e514091d6ffe7ddc1ccad1738d7df6592ac"
+   "sha256": "a56b85fd50bd00a64bf6698c2eda0699258a184968862df2a08c2dbd91d63505"
   }
  }
 }
