@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-27T02:13:17+00:00",
+ "generated_at": "2026-12-29T00:13:06+00:00",
  "sources": {
   "pldb": {
    "name": "Programming Language Database",
@@ -83,62 +83,62 @@
  },
  "source_state": {
   "pldb": {
-   "etag": "\"6b303f54-b385ad\"",
-   "last_modified": "Sat, 26 Dec 2026 22:27:32 GMT",
-   "records": 5324,
-   "programming_languages": 3617,
-   "retrieved_at": "2026-12-27T02:12:46+00:00"
+   "etag": "\"6b32c87b-b3c194\"",
+   "last_modified": "Mon, 28 Dec 2026 20:37:15 GMT",
+   "records": 5327,
+   "programming_languages": 3620,
+   "retrieved_at": "2026-12-29T00:12:29+00:00"
   },
   "wikidata": {
-   "items": 1975,
-   "requested_ids": 1976,
+   "items": 1971,
+   "requested_ids": 1972,
    "missing_ids": [
     "Q137924569"
    ],
-   "qid_digest": "3714fa6b17c375e19265749d4bc746125f74bf77db994ba1e6f6a7987445ffb4",
-   "retrieved_at": "2026-12-27T02:13:16+00:00"
+   "qid_digest": "fcba3d110174a83bfd6831ec91baad810586c7bd1b4543800c5e9a896f7162b5",
+   "retrieved_at": "2026-12-29T00:13:05+00:00"
   },
   "github_linguist": {
    "etag": "\"3f4678446d9e285a8733d80be87b2afb504449845a8db876ad53302a0848f6c4\"",
    "entries": 869,
    "programming_languages": 589,
-   "retrieved_at": "2026-12-27T02:13:16+00:00"
+   "retrieved_at": "2026-12-29T00:13:05+00:00"
   },
   "mason_registry": {
-   "etag": "\"0x8DF63787879A147\"",
-   "last_modified": "Sat, 26 Dec 2026 17:48:37 GMT",
+   "etag": "\"0x8DF64F5E22CAE5A\"",
+   "last_modified": "Mon, 28 Dec 2026 15:18:53 GMT",
    "packages": 608,
-   "retrieved_at": "2026-12-27T02:13:16+00:00"
+   "retrieved_at": "2026-12-29T00:13:05+00:00"
   },
   "homebrew": {
-   "etag": "\"6b307220-1f623cc\"",
-   "last_modified": "Sun, 27 Dec 2026 02:04:16 GMT",
-   "formulae": 8804,
-   "retrieved_at": "2026-12-27T02:13:17+00:00"
+   "etag": "\"6b32f7e8-1f547bb\"",
+   "last_modified": "Mon, 28 Dec 2026 23:59:36 GMT",
+   "formulae": 8811,
+   "retrieved_at": "2026-12-29T00:13:06+00:00"
   },
   "wikipedia_seed": {
-   "revision": 1391317625,
-   "retrieved_at": "2026-12-27T02:12:45+00:00",
+   "revision": 1393671812,
+   "retrieved_at": "2026-12-29T00:12:29+00:00",
    "entries": 671
   }
  },
  "counts": {
-  "languages": 4749,
-  "pldb_records": 3617,
-  "wikidata_items": 1975,
+  "languages": 4746,
+  "pldb_records": 3620,
+  "wikidata_items": 1971,
   "github_linguist_languages": 589,
-  "with_multiple_identity_sources": 1173,
-  "with_mason_tools": 132,
+  "with_multiple_identity_sources": 1176,
+  "with_mason_tools": 133,
   "with_homebrew_formula": 58,
   "wikipedia_candidates": 671,
-  "wikipedia_linked_candidates": 557,
-  "wikipedia_only_candidates": 42,
-  "unresolved_identity_matches": 244,
-  "unresolved_mason_language_names": 98,
-  "mason_packages_associated": 506,
-  "mason_lsp_packages": 273,
+  "wikipedia_linked_candidates": 560,
+  "wikipedia_only_candidates": 40,
+  "unresolved_identity_matches": 242,
+  "unresolved_mason_language_names": 96,
+  "mason_packages_associated": 508,
+  "mason_lsp_packages": 274,
   "mason_dap_packages": 37,
-  "mason_formatter_packages": 145,
+  "mason_formatter_packages": 146,
   "mason_linter_packages": 153,
   "mason_runtime_packages": 21,
   "mason_compiler_packages": 8
@@ -919,14 +919,14 @@
      "id": "Q20095747",
      "name": "68000 Assembly",
      "aliases": [],
-     "description": "",
+     "description": "assembly language",
      "enwiki": null,
      "claims": {
       "instance_of": [
        "Q165436"
       ]
      },
-     "lastrevid": 1320631013
+     "lastrevid": 2589716589
     }
    },
    "matches": [],
@@ -1455,15 +1455,15 @@
      "id": "Q120547277",
      "name": "ABasiC",
      "aliases": [],
-     "description": "",
+     "description": "programming language based on BASIC",
      "enwiki": null,
      "claims": {
       "instance_of": [
-       "Q42979",
-       "Q7397"
+       "Q7397",
+       "Q9143"
       ]
      },
-     "lastrevid": 2131900986
+     "lastrevid": 2590129222
     }
    },
    "matches": [],
@@ -2933,8 +2933,8 @@
     "actionscript 3",
     "actionscript3",
     "AS",
-    "as3",
-    "AS3"
+    "AS3",
+    "as3"
    ],
    "sources": {
     "github_linguist": {
@@ -2990,7 +2990,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588369426
+     "lastrevid": 2589164632
     }
    },
    "matches": [
@@ -3134,7 +3134,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570612793
+     "lastrevid": 2589365767
     }
    },
    "matches": [],
@@ -3487,7 +3487,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586752747
+     "lastrevid": 2589963042
     }
    },
    "matches": [
@@ -4612,7 +4612,7 @@
        "Q29068718"
       ]
      },
-     "lastrevid": 1729788070
+     "lastrevid": 2589897895
     }
    },
    "matches": [],
@@ -4777,19 +4777,46 @@
    "tools": []
   },
   {
-   "id": "pldb:agl",
+   "id": "wikidata:Q4657151",
    "name": "AGL",
-   "aliases": [],
+   "aliases": [
+    "A Graphics Language"
+   ],
    "sources": {
     "pldb": {
      "id": "agl",
      "name": "AGL"
+    },
+    "wikidata": {
+     "id": "Q4657151",
+     "name": "A Graphics Language",
+     "aliases": [
+      "AGL"
+     ],
+     "description": "extension of the BASIC programming language",
+     "enwiki": "A Graphics Language",
+     "claims": {
+      "instance_of": [
+       "Q135397639",
+       "Q9143"
+      ]
+     },
+     "lastrevid": 2589690781
     }
    },
-   "matches": [],
+   "matches": [
+    {
+     "method": "exact-name-or-published-alias",
+     "key": "agl",
+     "sources": [
+      "pldb",
+      "wikidata"
+     ]
+    }
+   ],
    "readiness": [
-    "pldb-listed",
-    "single-source"
+    "wikidata-linked",
+    "pldb-listed"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
@@ -6112,7 +6139,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586146029
+     "lastrevid": 2589973780
     }
    },
    "matches": [
@@ -6193,7 +6220,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582775054
+     "lastrevid": 2589601719
     }
    },
    "matches": [
@@ -6257,7 +6284,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2583621670
+     "lastrevid": 2589601809
     }
    },
    "matches": [
@@ -6322,7 +6349,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582774849
+     "lastrevid": 2589601896
     }
    },
    "matches": [
@@ -7804,14 +7831,14 @@
      "aliases": [
       "AZSL"
      ],
-     "description": "",
+     "description": "shading language",
      "enwiki": null,
      "claims": {
       "instance_of": [
        "Q3496485"
       ]
      },
-     "lastrevid": 1989680980
+     "lastrevid": 2589715736
     }
    },
    "matches": [],
@@ -9282,7 +9309,7 @@
        "Q39999225"
       ]
      },
-     "lastrevid": 2562769478
+     "lastrevid": 2590000264
     }
    },
    "matches": [],
@@ -9801,7 +9828,7 @@
        "Q3839507"
       ]
      },
-     "lastrevid": 2575559733
+     "lastrevid": 2589992775
     }
    },
    "matches": [
@@ -10263,7 +10290,7 @@
        "Q187432"
       ]
      },
-     "lastrevid": 2588750810
+     "lastrevid": 2589959640
     }
    },
    "matches": [
@@ -10777,6 +10804,40 @@
    "tools": []
   },
   {
+   "id": "wikidata:Q143165332",
+   "name": "ArcticC",
+   "aliases": [],
+   "sources": {
+    "wikidata": {
+     "id": "Q143165332",
+     "name": "ArcticC",
+     "aliases": [],
+     "description": "general-purpose programming language with English and Slovenian keywords",
+     "enwiki": null,
+     "claims": {
+      "official_site": [
+       "https://zannx.github.io/ArcticC/"
+      ],
+      "source_repository": [
+       "https://github.com/zannx/ArcticC"
+      ],
+      "instance_of": [
+       "Q9143"
+      ]
+     },
+     "lastrevid": 2589922342
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "wikidata-linked",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
    "id": "wikidata:Q31092740",
    "name": "Arduino",
    "aliases": [],
@@ -10986,7 +11047,7 @@
      "id": "Q1853192",
      "name": "Argh!",
      "aliases": [],
-     "description": "",
+     "description": "esoteric programming language",
      "enwiki": null,
      "claims": {
       "official_site": [
@@ -10996,7 +11057,7 @@
        "Q610140"
       ]
      },
-     "lastrevid": 2278075588
+     "lastrevid": 2589715278
     }
    },
    "matches": [],
@@ -11364,14 +11425,14 @@
      "id": "Q124515450",
      "name": "ARM Assembly",
      "aliases": [],
-     "description": "",
+     "description": "assembly language",
      "enwiki": null,
      "claims": {
       "instance_of": [
        "Q165436"
       ]
      },
-     "lastrevid": 2075657099
+     "lastrevid": 2589716412
     }
    },
    "matches": [
@@ -11977,7 +12038,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2571297040
+     "lastrevid": 2590092569
     }
    },
    "matches": [],
@@ -12312,7 +12373,7 @@
        "Q4462013"
       ]
      },
-     "lastrevid": 2577004983
+     "lastrevid": 2590074121
     }
    },
    "matches": [],
@@ -12361,7 +12422,7 @@
        "Q558937"
       ]
      },
-     "lastrevid": 2588771701
+     "lastrevid": 2589965241
     }
    },
    "matches": [],
@@ -12922,8 +12983,8 @@
    "id": "wikidata:Q3627876",
    "name": "Atari ST BASIC",
    "aliases": [
-    "ST BASIC",
-    "ST Basic"
+    "ST Basic",
+    "ST BASIC"
    ],
    "sources": {
     "pldb": {
@@ -13754,10 +13815,9 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q784816",
+   "id": "pldb:autohotkey",
    "name": "AutoHotkey",
    "aliases": [
-    "AHK",
     "ahk"
    ],
    "sources": {
@@ -13780,86 +13840,15 @@
      "name": "AutoHotkey",
      "wikipedia": "https://en.wikipedia.org/wiki/AutoHotkey",
      "githubLanguage": "AutoHotkey"
-    },
-    "wikidata": {
-     "id": "Q784816",
-     "name": "AutoHotkey",
-     "aliases": [
-      "AHK",
-      "Auto Hot Key",
-      "Auto Hotkey"
-     ],
-     "description": "free, open-source macro-creation and automation software for Windows",
-     "enwiki": "AutoHotkey",
-     "claims": {
-      "repology": [
-       "autohotkey"
-      ],
-      "chocolatey": [
-       "autohotkey"
-      ],
-      "github_topic": [
-       "autohotkey"
-      ],
-      "official_site": [
-       "https://www.autohotkey.com/"
-      ],
-      "source_repository": [
-       "https://github.com/AutoHotkey/AutoHotkey"
-      ],
-      "implemented_in": [
-       "Q2407",
-       "Q39185837"
-      ],
-      "instance_of": [
-       "Q166142",
-       "Q187432",
-       "Q2293691",
-       "Q9143"
-      ]
-     },
-     "lastrevid": 2584718566
     }
    },
    "matches": [
-    {
-     "method": "exact-name-or-published-alias",
-     "key": "ahk",
-     "sources": [
-      "github_linguist",
-      "wikidata"
-     ]
-    },
     {
      "method": "exact-name-or-published-alias",
      "key": "autohotkey",
      "sources": [
       "github_linguist",
       "pldb"
-     ]
-    },
-    {
-     "method": "exact-name-or-published-alias",
-     "key": "autohotkey",
-     "sources": [
-      "pldb",
-      "wikidata"
-     ]
-    },
-    {
-     "method": "exact-name-or-published-alias",
-     "key": "autohotkey",
-     "sources": [
-      "github_linguist",
-      "wikidata"
-     ]
-    },
-    {
-     "method": "exact-wikipedia-sitelink",
-     "key": "autohotkey",
-     "sources": [
-      "pldb",
-      "wikidata"
      ]
     },
     {
@@ -13874,19 +13863,10 @@
    "readiness": [
     "language-server-catalogued",
     "development-tools-catalogued",
-    "package-manager-identifiers-recorded",
     "github-language-identified",
-    "wikidata-linked",
     "pldb-listed"
    ],
-   "package_identifiers": {
-    "repology": [
-     "autohotkey"
-    ],
-    "chocolatey": [
-     "autohotkey"
-    ]
-   },
+   "package_identifiers": {},
    "homebrew_formulas": [],
    "tools": [
     {
@@ -14514,7 +14494,7 @@
        "Q187432"
       ]
      },
-     "lastrevid": 2588818970
+     "lastrevid": 2589982678
     }
    },
    "matches": [
@@ -14972,7 +14952,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2578603300
+     "lastrevid": 2590028287
     }
    },
    "matches": [
@@ -16117,7 +16097,7 @@
      "licenses": [
       "GPL-3.0"
      ],
-     "source_id": "pkg:pypi/termux-language-server@0.1.18",
+     "source_id": "pkg:pypi/termux-language-server@0.1.19",
      "executables": {
       "termux-language-server": "pypi:termux-language-server"
      },
@@ -16215,7 +16195,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588715368
+     "lastrevid": 2589949177
     }
    },
    "matches": [
@@ -17521,7 +17501,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570449618
+     "lastrevid": 2590028441
     }
    },
    "matches": [
@@ -19016,7 +18996,7 @@
      "licenses": [
       "BSD-2-Clause"
      ],
-     "source_id": "pkg:pypi/oelint-adv@9.16.0",
+     "source_id": "pkg:pypi/oelint-adv@9.16.1",
      "executables": {
       "oelint-adv": "pypi:oelint-adv"
      },
@@ -20152,7 +20132,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570510601
+     "lastrevid": 2589889285
     }
    },
    "matches": [
@@ -20900,7 +20880,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570450764
+     "lastrevid": 2590030724
     }
    },
    "matches": [
@@ -20970,14 +20950,14 @@
   },
   {
    "id": "wikidata:Q4836256",
-   "name": "BPEL script",
+   "name": "BPELscript",
    "aliases": [],
    "sources": {
     "wikidata": {
      "id": "Q4836256",
-     "name": "BPEL script",
+     "name": "BPELscript",
      "aliases": [],
-     "description": "",
+     "description": "scripting language",
      "enwiki": "BPEL script",
      "claims": {
       "official_site": [
@@ -20991,7 +20971,7 @@
        "Q187432"
       ]
      },
-     "lastrevid": 1626371020
+     "lastrevid": 2589706881
     }
    },
    "matches": [],
@@ -21174,7 +21154,7 @@
        "Q2072087"
       ]
      },
-     "lastrevid": 2588370547
+     "lastrevid": 2589987003
     }
    },
    "matches": [
@@ -21190,6 +21170,25 @@
    "readiness": [
     "github-language-identified",
     "wikidata-linked"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
+   "id": "pldb:brakvo",
+   "name": "Brakvo",
+   "aliases": [],
+   "sources": {
+    "pldb": {
+     "id": "brakvo",
+     "name": "Brakvo"
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "pldb-listed",
+    "single-source"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
@@ -22339,7 +22338,7 @@
        "Q28922885"
       ]
      },
-     "lastrevid": 2588339200
+     "lastrevid": 2589943300
     }
    },
    "matches": [
@@ -22431,8 +22430,8 @@
    "id": "wikidata:Q1064516",
    "name": "C shell",
    "aliases": [
-    "Csh",
     "csh",
+    "Csh",
     "csh(1)",
     "csh.1",
     "tcsh"
@@ -22473,7 +22472,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2577281127
+     "lastrevid": 2590039210
     }
    },
    "matches": [
@@ -22672,7 +22671,7 @@
        "Q651794"
       ]
      },
-     "lastrevid": 2582168542
+     "lastrevid": 2589933332
     }
    },
    "matches": [
@@ -23219,7 +23218,7 @@
        "Q651794"
       ]
      },
-     "lastrevid": 2588332780
+     "lastrevid": 2589933351
     }
    },
    "matches": [
@@ -23652,7 +23651,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2516303900
+     "lastrevid": 2590037027
     }
    },
    "matches": [],
@@ -24100,14 +24099,14 @@
      "aliases": [
       "TELON"
      ],
-     "description": "",
+     "description": "programming language",
      "enwiki": "CA-Telon",
      "claims": {
       "instance_of": [
        "Q238137"
       ]
      },
-     "lastrevid": 1745057333
+     "lastrevid": 2590356640
     }
    },
    "matches": [
@@ -25539,7 +25538,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2587813817
+     "lastrevid": 2589013795
     }
    },
    "matches": [
@@ -25720,7 +25719,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2585905649
+     "lastrevid": 2589950111
     }
    },
    "matches": [],
@@ -26751,7 +26750,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570435239
+     "lastrevid": 2589955466
     }
    },
    "matches": [
@@ -28008,7 +28007,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570437187
+     "lastrevid": 2588980710
     }
    },
    "matches": [
@@ -28278,7 +28277,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570611576
+     "lastrevid": 2589701854
     }
    },
    "matches": [],
@@ -28877,7 +28876,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2576580958
+     "lastrevid": 2589988381
     }
    },
    "matches": [
@@ -29818,7 +29817,7 @@
        "Q42979"
       ]
      },
-     "lastrevid": 2582168558
+     "lastrevid": 2589933341
     }
    },
    "matches": [],
@@ -31751,8 +31750,8 @@
    "id": "wikidata:Q1023897",
    "name": "CMU Common Lisp",
    "aliases": [
-    "cmucl",
-    "CMUCL"
+    "CMUCL",
+    "cmucl"
    ],
    "sources": {
     "pldb": {
@@ -31986,7 +31985,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588751883
+     "lastrevid": 2589960024
     }
    },
    "matches": [
@@ -32512,7 +32511,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570454655
+     "lastrevid": 2590040446
     }
    },
    "matches": [
@@ -33457,7 +33456,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2572198779
+     "lastrevid": 2588968834
     }
    },
    "matches": [
@@ -35163,7 +35162,7 @@
        "Q56223375"
       ]
      },
-     "lastrevid": 2578611281
+     "lastrevid": 2589034595
     }
    },
    "matches": [
@@ -36000,7 +35999,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570469968
+     "lastrevid": 2590059706
     }
    },
    "matches": [
@@ -37848,7 +37847,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2457241945
+     "lastrevid": 2589129084
     }
    },
    "matches": [
@@ -38765,7 +38764,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570455677
+     "lastrevid": 2590042539
     }
    },
    "matches": [],
@@ -39652,7 +39651,7 @@
        "Q899523"
       ]
      },
-     "lastrevid": 2588877152
+     "lastrevid": 2590000768
     }
    },
    "matches": [
@@ -41124,7 +41123,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2584164464
+     "lastrevid": 2590515800
     }
    },
    "matches": [
@@ -42027,8 +42026,8 @@
    "id": "wikidata:Q427002",
    "name": "DIGITAL Command Language",
    "aliases": [
-    "DCL",
-    "dcl"
+    "dcl",
+    "DCL"
    ],
    "sources": {
     "github_linguist": {
@@ -44143,7 +44142,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2575560282
+     "lastrevid": 2590072058
     }
    },
    "matches": [
@@ -44297,14 +44296,6 @@
    },
    "matches": [
     {
-     "method": "exact-name-or-published-alias",
-     "key": "e",
-     "sources": [
-      "github_linguist",
-      "wikidata"
-     ]
-    },
-    {
      "method": "exact-wikipedia-sitelink",
      "key": "eprogramminglanguage",
      "sources": [
@@ -44325,6 +44316,41 @@
     "github-language-identified",
     "wikidata-linked",
     "pldb-listed"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
+   "id": "wikidata:Q5324777",
+   "name": "e",
+   "aliases": [],
+   "sources": {
+    "wikidata": {
+     "id": "Q5324777",
+     "name": "e",
+     "aliases": [],
+     "description": "hardware verification language",
+     "enwiki": "E (verification language)",
+     "claims": {
+      "official_site": [
+       "http://www.eda-twiki.org/cgi-bin/view.cgi/P1647/WebHome"
+      ],
+      "programming_paradigm": [
+       "Q30267"
+      ],
+      "instance_of": [
+       "Q3560677",
+       "Q9143"
+      ]
+     },
+     "lastrevid": 2589602796
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "wikidata-linked",
+    "single-source"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
@@ -45030,6 +45056,61 @@
     "github-language-identified",
     "wikidata-linked",
     "pldb-listed"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
+   "id": "wikidata:Q259138",
+   "name": "ECMAScript",
+   "aliases": [
+    "ECMAScript specification",
+    "ES"
+   ],
+   "sources": {
+    "wikidata": {
+     "id": "Q259138",
+     "name": "ECMAScript",
+     "aliases": [
+      "ECMAScript specification",
+      "ES"
+     ],
+     "description": "general-purpose programming language on which JavaScript and other languages are based",
+     "enwiki": "ECMAScript",
+     "claims": {
+      "github_topic": [
+       "ecmascript"
+      ],
+      "official_site": [
+       "https://ecma-international.org/"
+      ],
+      "programming_paradigm": [
+       "Q180868",
+       "Q193076",
+       "Q275596",
+       "Q4306983"
+      ],
+      "typing_discipline": [
+       "Q1268978",
+       "Q7977969"
+      ],
+      "instance_of": [
+       "Q167270",
+       "Q7248507",
+       "Q9143"
+      ],
+      "subclass_of": [
+       "Q1274178"
+      ]
+     },
+     "lastrevid": 2589987909
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "wikidata-linked",
+    "single-source"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
@@ -47739,43 +47820,6 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q7186942",
-   "name": "Envelop",
-   "aliases": [
-    "Phoenix Object Basic"
-   ],
-   "sources": {
-    "wikidata": {
-     "id": "Q7186942",
-     "name": "Envelop",
-     "aliases": [
-      "Phoenix Object Basic"
-     ],
-     "description": "Object-oriented programming language",
-     "enwiki": null,
-     "claims": {
-      "implemented_in": [
-       "Q2407"
-      ],
-      "instance_of": [
-       "Q13741",
-       "Q211496",
-       "Q899523"
-      ]
-     },
-     "lastrevid": 2476150377
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
    "id": "wikidata:Q10885418",
    "name": "EP-BASIC",
    "aliases": [],
@@ -48443,7 +48487,7 @@
        "Q1197154"
       ]
      },
-     "lastrevid": 1236828968
+     "lastrevid": 2590045838
     }
    },
    "matches": [
@@ -49378,18 +49422,29 @@
     "wikidata": {
      "id": "Q5013011",
      "name": "CMS EXEC",
-     "aliases": [],
-     "description": "",
+     "aliases": [
+      "EXEC"
+     ],
+     "description": "interpreted scripting language",
      "enwiki": "CMS EXEC",
      "claims": {
       "instance_of": [
-       "Q9143"
+       "Q187432",
+       "Q1993334"
       ]
      },
-     "lastrevid": 2575646546
+     "lastrevid": 2589708100
     }
    },
    "matches": [
+    {
+     "method": "exact-name-or-published-alias",
+     "key": "exec",
+     "sources": [
+      "pldb",
+      "wikidata"
+     ]
+    },
     {
      "method": "exact-wikipedia-sitelink",
      "key": "cmsexec",
@@ -50420,7 +50475,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2567969844
+     "lastrevid": 2590020045
     }
    },
    "matches": [
@@ -50606,8 +50661,8 @@
    "aliases": [
     "F star",
     "FStar",
-    "Fstar",
-    "fstar"
+    "fstar",
+    "Fstar"
    ],
    "sources": {
     "github_linguist": {
@@ -50917,7 +50972,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2556820581
+     "lastrevid": 2589083593
     }
    },
    "matches": [
@@ -51093,7 +51148,7 @@
        "Q610140"
       ]
      },
-     "lastrevid": 2244183594
+     "lastrevid": 2589124980
     }
    },
    "matches": [
@@ -54360,14 +54415,14 @@
       "FOrmula CALculator",
       "Formulating On-Line Calculations in Algebraic Language"
      ],
-     "description": "level programming language for the Lego Mindstorms NXT",
+     "description": "programming language",
      "enwiki": "FOCAL (programming language)",
      "claims": {
       "instance_of": [
        "Q9143"
       ]
      },
-     "lastrevid": 2577562888
+     "lastrevid": 2589684143
     }
    },
    "matches": [
@@ -54545,7 +54600,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586145872
+     "lastrevid": 2589990310
     }
    },
    "matches": [
@@ -54683,7 +54738,7 @@
        "Q651794"
       ]
      },
-     "lastrevid": 2586146175
+     "lastrevid": 2589955128
     }
    },
    "matches": [
@@ -55057,7 +55112,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2575559477
+     "lastrevid": 2589086038
     }
    },
    "matches": [
@@ -56356,8 +56411,8 @@
    "id": "pldb:fpp",
    "name": "Functional PHP Preprocessor",
    "aliases": [
-    "fpp",
-    "FPP"
+    "FPP",
+    "fpp"
    ],
    "sources": {
     "github_linguist": {
@@ -56791,7 +56846,7 @@
        "Q1079196"
       ]
      },
-     "lastrevid": 2570445353
+     "lastrevid": 2590017766
     }
    },
    "matches": [
@@ -57108,7 +57163,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570649826
+     "lastrevid": 2589655520
     }
    },
    "matches": [],
@@ -57158,11 +57213,10 @@
        "Q28922885",
        "Q341",
        "Q466981",
-       "Q899523",
-       "Q9143"
+       "Q899523"
       ]
      },
-     "lastrevid": 2570446175
+     "lastrevid": 2589655272
     }
    },
    "matches": [
@@ -57453,7 +57507,10 @@
   {
    "id": "wikidata:Q4039236",
    "name": "GameMonkey Script",
-   "aliases": [],
+   "aliases": [
+    "GameMonkey",
+    "GM Script"
+   ],
    "sources": {
     "pldb": {
      "id": "gamemonkey-script",
@@ -57463,8 +57520,11 @@
     "wikidata": {
      "id": "Q4039236",
      "name": "GameMonkey Script",
-     "aliases": [],
-     "description": "",
+     "aliases": [
+      "GM Script",
+      "GameMonkey"
+     ],
+     "description": "embedded scripting language",
      "enwiki": null,
      "claims": {
       "official_site": [
@@ -57479,7 +57539,7 @@
        "Q506883"
       ]
      },
-     "lastrevid": 2559800189
+     "lastrevid": 2589710505
     }
    },
    "matches": [
@@ -57914,7 +57974,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570527501
+     "lastrevid": 2589257056
     }
    },
    "matches": [
@@ -58449,7 +58509,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570461236
+     "lastrevid": 2590049382
     }
    },
    "matches": [
@@ -59331,8 +59391,8 @@
    "id": "pldb:gherkin",
    "name": "Gherkin",
    "aliases": [
-    "cucumber",
-    "Cucumber"
+    "Cucumber",
+    "cucumber"
    ],
    "sources": {
     "github_linguist": {
@@ -59695,7 +59755,7 @@
        "Q3839507"
       ]
      },
-     "lastrevid": 2587816256
+     "lastrevid": 2589014850
     }
    },
    "matches": [
@@ -60078,7 +60138,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588186956
+     "lastrevid": 2589936642
     }
    },
    "matches": [
@@ -60172,10 +60232,10 @@
    "id": "wikidata:Q120316074",
    "name": "Gnolang",
    "aliases": [
-    "gno",
     "Gno",
-    "GnoVM",
-    "gnovm"
+    "gno",
+    "gnovm",
+    "GnoVM"
    ],
    "sources": {
     "github_linguist": {
@@ -60219,7 +60279,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2583394047
+     "lastrevid": 2589139946
     }
    },
    "matches": [
@@ -60379,8 +60439,8 @@
    "id": "wikidata:Q1424922",
    "name": "GNU Common Lisp",
    "aliases": [
-    "gcl",
-    "GCL"
+    "GCL",
+    "gcl"
    ],
    "sources": {
     "wikidata": {
@@ -60960,7 +61020,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2579784493
+     "lastrevid": 2589947026
     }
    },
    "matches": [],
@@ -61263,7 +61323,7 @@
      "id": "Q17326337",
      "name": "GolfScript",
      "aliases": [],
-     "description": "",
+     "description": "esoteric programming language",
      "enwiki": "GolfScript",
      "claims": {
       "official_site": [
@@ -61276,7 +61336,7 @@
        "Q610140"
       ]
      },
-     "lastrevid": 2082378549
+     "lastrevid": 2589710891
     }
    },
    "matches": [],
@@ -62929,7 +62989,7 @@
      "licenses": [
       "GPL-3.0-only"
      ],
-     "source_id": "pkg:npm/npm-groovy-lint@19.0.2",
+     "source_id": "pkg:npm/npm-groovy-lint@19.0.3",
      "executables": {
       "npm-groovy-lint": "npm:npm-groovy-lint"
      },
@@ -63295,7 +63355,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2581082232
+     "lastrevid": 2590049360
     }
    },
    "matches": [
@@ -64838,7 +64898,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2582169825
+     "lastrevid": 2589036276
     }
    },
    "matches": [
@@ -67373,7 +67433,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570494925
+     "lastrevid": 2590069203
     }
    },
    "matches": [],
@@ -67555,6 +67615,14 @@
    },
    "matches": [
     {
+     "method": "exact-name-or-published-alias",
+     "key": "hpgl",
+     "sources": [
+      "pldb",
+      "wikidata"
+     ]
+    },
+    {
      "method": "exact-wikipedia-sitelink",
      "key": "hpgl",
      "sources": [
@@ -67566,41 +67634,6 @@
    "readiness": [
     "wikidata-linked",
     "pldb-listed"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
-   "id": "wikidata:Q4657151",
-   "name": "HP-GL",
-   "aliases": [
-    "A Graphics Language",
-    "Hewlett-Packard Graphics Language"
-   ],
-   "sources": {
-    "wikidata": {
-     "id": "Q4657151",
-     "name": "HP-GL",
-     "aliases": [
-      "A Graphics Language",
-      "HPGL",
-      "Hewlett-Packard Graphics Language"
-     ],
-     "description": "printer control language created by Hewlett-Packard (HP)",
-     "enwiki": "A Graphics Language",
-     "claims": {
-      "instance_of": [
-       "Q9143"
-      ]
-     },
-     "lastrevid": 2570509797
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
@@ -67727,7 +67760,7 @@
        "Q610140"
       ]
      },
-     "lastrevid": 2467524374
+     "lastrevid": 2589073872
     }
    },
    "matches": [],
@@ -72026,14 +72059,15 @@
      "id": "Q5973118",
      "name": "IPTSCRAE",
      "aliases": [],
-     "description": "",
+     "description": "stack-oriented scripting language",
      "enwiki": "IPTSCRAE",
      "claims": {
       "instance_of": [
-       "Q187432"
+       "Q187432",
+       "Q4441564"
       ]
      },
-     "lastrevid": 2571947854
+     "lastrevid": 2589714562
     }
    },
    "matches": [
@@ -72182,8 +72216,8 @@
    "id": "wikidata:Q5986860",
    "name": "Irvine Dataflow",
    "aliases": [
-    "Id",
-    "ID"
+    "ID",
+    "Id"
    ],
    "sources": {
     "pldb": {
@@ -73251,7 +73285,7 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q1399846",
+   "id": "wikidata:Q850712",
    "name": "Jakarta Expression Language",
    "aliases": [
     "EL 1.1",
@@ -73264,7 +73298,7 @@
    ],
    "sources": {
     "wikidata": {
-     "id": "Q1399846",
+     "id": "Q850712",
      "name": "Jakarta Expression Language",
      "aliases": [
       "EL 1.1",
@@ -73285,11 +73319,12 @@
        "https://github.com/eclipse-ee4j/el-ri"
       ],
       "instance_of": [
+       "Q187432",
        "Q20819677",
        "Q9143"
       ]
      },
-     "lastrevid": 2570459314
+     "lastrevid": 2589674598
     }
    },
    "matches": [],
@@ -73861,7 +73896,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586145879
+     "lastrevid": 2589931126
     }
    },
    "matches": [
@@ -74786,7 +74821,7 @@
        "Q28922885"
       ]
      },
-     "lastrevid": 2588332454
+     "lastrevid": 2589933144
     }
    },
    "matches": [
@@ -75408,7 +75443,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/eslint_d@15.1.1",
+     "source_id": "pkg:npm/eslint_d@15.1.2",
      "executables": {
       "eslint_d": "npm:eslint_d"
      },
@@ -75797,7 +75832,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2516604967
+     "lastrevid": 2590049626
     }
    },
    "matches": [
@@ -75997,7 +76032,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2462012872
+     "lastrevid": 2589122874
     }
    },
    "matches": [],
@@ -77540,7 +77575,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588912724
+     "lastrevid": 2590013708
     }
    },
    "matches": [
@@ -77864,7 +77899,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2527656408
+     "lastrevid": 2590082501
     }
    },
    "matches": [],
@@ -78212,7 +78247,7 @@
        "Q899523"
       ]
      },
-     "lastrevid": 2561380740
+     "lastrevid": 2589655047
     }
    },
    "matches": [
@@ -78222,6 +78257,22 @@
      "sources": [
       "github_linguist",
       "pldb"
+     ]
+    },
+    {
+     "method": "exact-name-or-published-alias",
+     "key": "julia",
+     "sources": [
+      "pldb",
+      "wikidata"
+     ]
+    },
+    {
+     "method": "exact-name-or-published-alias",
+     "key": "julia",
+     "sources": [
+      "github_linguist",
+      "wikidata"
      ]
     },
     {
@@ -78242,90 +78293,55 @@
     }
    ],
    "readiness": [
+    "language-server-catalogued",
+    "development-tools-catalogued",
     "github-language-identified",
     "wikidata-linked",
     "pldb-listed"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
-   "tools": []
-  },
-  {
-   "id": "wikidata:Q28974961",
-   "name": "Julia",
-   "aliases": [],
-   "sources": {
-    "wikidata": {
-     "id": "Q28974961",
-     "name": "Julia",
-     "aliases": [],
-     "description": "free software compiler and tools for the Julia programming language",
-     "enwiki": null,
-     "claims": {
-      "repology": [
-       "julia"
-      ],
-      "debian_source": [
-       "julia"
-      ],
-      "arch_linux": [
-       "julia",
-       "julia-docs"
-      ],
-      "fedora": [
-       "julia"
-      ],
-      "nixpkgs": [
-       "julia"
-      ],
-      "macports": [
-       "julia"
-      ],
-      "official_site": [
-       "https://julialang.org/"
-      ],
-      "source_repository": [
-       "https://github.com/JuliaLang/julia"
-      ],
-      "instance_of": [
-       "Q2136722",
-       "Q341",
-       "Q4117406",
-       "Q9143"
-      ]
+   "tools": [
+    {
+     "name": "jupytext",
+     "categories": [
+      "Formatter"
+     ],
+     "languages": [
+      "Python",
+      "Julia",
+      "R",
+      "Markdown"
+     ],
+     "homepage": "https://jupytext.readthedocs.io",
+     "licenses": [
+      "MIT"
+     ],
+     "source_id": "pkg:pypi/jupytext@1.19.8",
+     "executables": {
+      "jupytext": "pypi:jupytext"
      },
-     "lastrevid": 2580883154
+     "install": "MasonInstall jupytext"
+    },
+    {
+     "name": "julia-lsp",
+     "categories": [
+      "LSP"
+     ],
+     "languages": [
+      "Julia"
+     ],
+     "homepage": "https://github.com/julia-vscode/LanguageServer.jl",
+     "licenses": [
+      "MIT"
+     ],
+     "source_id": "pkg:github/mason-org/julia-lsp@v1.219.2",
+     "executables": {
+      "julia-lsp": "{{source.asset.bin}}"
+     },
+     "install": "MasonInstall julia-lsp"
     }
-   },
-   "matches": [],
-   "readiness": [
-    "package-manager-identifiers-recorded",
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {
-    "repology": [
-     "julia"
-    ],
-    "debian_source": [
-     "julia"
-    ],
-    "arch_linux": [
-     "julia",
-     "julia-docs"
-    ],
-    "fedora": [
-     "julia"
-    ],
-    "nixpkgs": [
-     "julia"
-    ],
-    "macports": [
-     "julia"
-    ]
-   },
-   "homebrew_formulas": [],
-   "tools": []
+   ]
   },
   {
    "id": "github_linguist:220689142",
@@ -78832,8 +78848,8 @@
    "name": "Kaitai Struct",
    "aliases": [
     ".ksy",
-    "KSY",
-    "ksy"
+    "ksy",
+    "KSY"
    ],
    "sources": {
     "github_linguist": {
@@ -80155,37 +80171,6 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q10314316",
-   "name": "Kid’s Programming Language",
-   "aliases": [],
-   "sources": {
-    "wikidata": {
-     "id": "Q10314316",
-     "name": "Kid’s Programming Language",
-     "aliases": [],
-     "description": "programming language",
-     "enwiki": null,
-     "claims": {
-      "official_site": [
-       "http://phrogram.com/kpl.aspx"
-      ],
-      "instance_of": [
-       "Q9143"
-      ]
-     },
-     "lastrevid": 2570609204
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
    "id": "pldb:kiev",
    "name": "Kiev",
    "aliases": [],
@@ -81309,17 +81294,18 @@
      "id": "Q6429835",
      "name": "KonsolScript",
      "aliases": [],
-     "description": "",
+     "description": "scripting language",
      "enwiki": null,
      "claims": {
       "official_site": [
-       "http://www.konsolscript.org/"
+       "http://www.konsolscript.org/",
+       "https://web.archive.org/web/20150428084643/http://konsolscript.org/web/"
       ],
       "instance_of": [
        "Q187432"
       ]
      },
-     "lastrevid": 2581921182
+     "lastrevid": 2589714835
     }
    },
    "matches": [
@@ -81416,7 +81402,7 @@
        "Q28937412"
       ]
      },
-     "lastrevid": 2525015604
+     "lastrevid": 2589978995
     }
    },
    "matches": [
@@ -81591,7 +81577,7 @@
        "Q899523"
       ]
      },
-     "lastrevid": 2588439678
+     "lastrevid": 2590069351
     }
    },
    "matches": [
@@ -82197,7 +82183,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570444702
+     "lastrevid": 2590292543
     }
    },
    "matches": [],
@@ -84141,7 +84127,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2587796353
+     "lastrevid": 2589597337
     }
    },
    "matches": [
@@ -86355,7 +86341,7 @@
        "Q28922885"
       ]
      },
-     "lastrevid": 2588531346
+     "lastrevid": 2589961012
     }
    },
    "matches": [
@@ -86584,14 +86570,17 @@
      "id": "Q6559099",
      "name": "Lispkit Lisp",
      "aliases": [],
-     "description": "",
+     "description": "purely functional subset of Lisp",
      "enwiki": "Lispkit Lisp",
      "claims": {
       "instance_of": [
        "Q9143"
+      ],
+      "subclass_of": [
+       "Q132874"
       ]
      },
-     "lastrevid": 2576083298
+     "lastrevid": 2589701136
     }
    },
    "matches": [],
@@ -88015,7 +88004,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588808056
+     "lastrevid": 2589978047
     }
    },
    "matches": [
@@ -88724,7 +88713,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570480479
+     "lastrevid": 2590067201
     }
    },
    "matches": [
@@ -89502,7 +89491,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2587783980
+     "lastrevid": 2589291541
     }
    },
    "matches": [
@@ -91281,7 +91270,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2584780076
+     "lastrevid": 2589993246
     }
    },
    "matches": [
@@ -92363,7 +92352,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570464994
+     "lastrevid": 2590053213
     }
    },
    "matches": [
@@ -93103,8 +93092,8 @@
    "id": "wikidata:Q1707206",
    "name": "Max",
    "aliases": [
-    "Max/MSP",
     "max/msp",
+    "Max/MSP",
     "maxmsp"
    ],
    "sources": {
@@ -93909,14 +93898,14 @@
      "id": "Q111913927",
      "name": "Mercury",
      "aliases": [],
-     "description": "",
+     "description": "RemObjects' BASIC programming language",
      "enwiki": "Mercury (RemObjects BASIC programming language)",
      "claims": {
       "instance_of": [
        "Q9143"
       ]
      },
-     "lastrevid": 2571986593
+     "lastrevid": 2589703535
     }
    },
    "matches": [],
@@ -94122,7 +94111,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2575559236
+     "lastrevid": 2590037476
     }
    },
    "matches": [
@@ -95795,7 +95784,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570615240
+     "lastrevid": 2590082925
     }
    },
    "matches": [],
@@ -95894,12 +95883,13 @@
   },
   {
    "id": "pldb:minikanren",
-   "name": "minikanren",
+   "name": "miniKanren",
    "aliases": [],
    "sources": {
     "pldb": {
      "id": "minikanren",
-     "name": "minikanren"
+     "name": "miniKanren",
+     "wikipedia": "https://en.wikipedia.org/wiki/MiniKanren"
     }
    },
    "matches": [],
@@ -97706,7 +97696,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2580993860
+     "lastrevid": 2590027681
     }
    },
    "matches": [
@@ -97857,7 +97847,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570466482
+     "lastrevid": 2590055819
     }
    },
    "matches": [
@@ -99145,7 +99135,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570727069
+     "lastrevid": 2589683948
     }
    },
    "matches": [
@@ -99654,7 +99644,7 @@
        "Q42979"
       ]
      },
-     "lastrevid": 2506321614
+     "lastrevid": 2589988463
     }
    },
    "matches": [
@@ -100089,8 +100079,8 @@
    "id": "wikidata:Q1882071",
    "name": "MUMPS",
    "aliases": [
-    "M",
     "m",
+    "M",
     "Massachusetts General Hospital Utility Multi-Programming System",
     "Multi-User Multi-Programming System"
    ],
@@ -100138,7 +100128,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570466140
+     "lastrevid": 2590055492
     }
    },
    "matches": [
@@ -100354,7 +100344,7 @@
        "Q51160764"
       ]
      },
-     "lastrevid": 2588514925
+     "lastrevid": 2590075085
     }
    },
    "matches": [],
@@ -101481,7 +101471,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570539283
+     "lastrevid": 2590073441
     }
    },
    "matches": [
@@ -105418,7 +105408,7 @@
        "Q218616"
       ]
      },
-     "lastrevid": 2571654593
+     "lastrevid": 2589041605
     }
    },
    "matches": [],
@@ -106538,7 +106528,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570458552
+     "lastrevid": 2590046249
     }
    },
    "matches": [
@@ -107075,14 +107065,14 @@
      "id": "Q7075002",
      "name": "Object-Oriented Turing",
      "aliases": [],
-     "description": "",
+     "description": "general-purpose programming language",
      "enwiki": "Object-Oriented Turing",
      "claims": {
       "instance_of": [
        "Q951497"
       ]
      },
-     "lastrevid": 2003956478
+     "lastrevid": 2590358554
     }
    },
    "matches": [],
@@ -107220,8 +107210,8 @@
    "aliases": [
     "obj-c",
     "Obj-C programming language",
-    "objc",
     "Objc",
+    "objc",
     "Objective C programming language",
     "Objective-C (programming language)",
     "Objective-C programming language"
@@ -107287,7 +107277,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588795078
+     "lastrevid": 2589973830
     }
    },
    "matches": [
@@ -107731,7 +107721,7 @@
      "id": "Q16875113",
      "name": "ObjVProlog",
      "aliases": [],
-     "description": "",
+     "description": "object-oriented extension of Prolog",
      "enwiki": "ObjVProlog",
      "claims": {
       "instance_of": [
@@ -107739,7 +107729,7 @@
        "Q899523"
       ]
      },
-     "lastrevid": 1772764433
+     "lastrevid": 2590360903
     }
    },
    "matches": [
@@ -108290,7 +108280,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570646022
+     "lastrevid": 2588998441
     }
    },
    "matches": [],
@@ -109177,34 +109167,6 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q7094030",
-   "name": "Online Javascript IDE",
-   "aliases": [],
-   "sources": {
-    "wikidata": {
-     "id": "Q7094030",
-     "name": "Online Javascript IDE",
-     "aliases": [],
-     "description": "",
-     "enwiki": "Online JavaScript IDE",
-     "claims": {
-      "instance_of": [
-       "Q2005"
-      ]
-     },
-     "lastrevid": 1781053585
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
    "id": "wikidata:Q131316485",
    "name": "ONScripter",
    "aliases": [],
@@ -109392,7 +109354,7 @@
        "Q610140"
       ]
      },
-     "lastrevid": 2023194799
+     "lastrevid": 2589103006
     }
    },
    "matches": [],
@@ -109927,7 +109889,7 @@
        "Q17111997"
       ]
      },
-     "lastrevid": 2588931953
+     "lastrevid": 2590021686
     }
    },
    "matches": [
@@ -110002,7 +109964,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:github/Galarius/opencl-language-server@0.8.1",
+     "source_id": "pkg:github/Galarius/opencl-language-server@0.9.0",
      "executables": {
       "opencl-language-server": "{{source.asset.bin}}"
      },
@@ -110055,8 +110017,8 @@
     "abl",
     "openedge",
     "OpenEdge Advanced Business Language",
-    "progress",
     "Progress",
+    "progress",
     "Progress 4GL"
    ],
    "sources": {
@@ -110772,7 +110734,9 @@
   {
    "id": "wikidata:Q7097738",
    "name": "Operational Control Language",
-   "aliases": [],
+   "aliases": [
+    "OCL"
+   ],
    "sources": {
     "pldb": {
      "id": "operational-control-language",
@@ -110782,15 +110746,17 @@
     "wikidata": {
      "id": "Q7097738",
      "name": "Operational Control Language",
-     "aliases": [],
-     "description": "",
+     "aliases": [
+      "OCL"
+     ],
+     "description": "programming language",
      "enwiki": "Operational Control Language",
      "claims": {
       "instance_of": [
        "Q9143"
       ]
      },
-     "lastrevid": 2575648051
+     "lastrevid": 2590364286
     }
    },
    "matches": [
@@ -112424,8 +112390,8 @@
    "id": "wikidata:Q7118053",
    "name": "PACT I",
    "aliases": [
-    "PACT",
     "Pact",
+    "PACT",
     "PACT IA"
    ],
    "sources": {
@@ -113669,7 +113635,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588351559
+     "lastrevid": 2589954840
     }
    },
    "matches": [
@@ -115096,7 +115062,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588346579
+     "lastrevid": 2589948988
     }
    },
    "matches": [
@@ -115735,34 +115701,19 @@
    "tools": []
   },
   {
-   "id": "pldb:phoenix-object-basic",
-   "name": "Phoenix Object Basic",
-   "aliases": [],
-   "sources": {
-    "pldb": {
-     "id": "phoenix-object-basic",
-     "name": "Phoenix Object Basic",
-     "wikipedia": "https://en.wikipedia.org/wiki/Phoenix_Object_Basic"
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "pldb-listed",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
-   "id": "wikidata:Q110885022",
+   "id": "wikidata:Q7186942",
    "name": "Phoenix Object Basic",
    "aliases": [
     "Envelop"
    ],
    "sources": {
+    "pldb": {
+     "id": "phoenix-object-basic",
+     "name": "Phoenix Object Basic",
+     "wikipedia": "https://en.wikipedia.org/wiki/Phoenix_Object_Basic"
+    },
     "wikidata": {
-     "id": "Q110885022",
+     "id": "Q7186942",
      "name": "Phoenix Object Basic",
      "aliases": [
       "Envelop"
@@ -115784,13 +115735,22 @@
        "Q899523"
       ]
      },
-     "lastrevid": 2204889861
+     "lastrevid": 2589676021
     }
    },
-   "matches": [],
+   "matches": [
+    {
+     "method": "exact-name-or-published-alias",
+     "key": "phoenixobjectbasic",
+     "sources": [
+      "pldb",
+      "wikidata"
+     ]
+    }
+   ],
    "readiness": [
     "wikidata-linked",
-    "single-source"
+    "pldb-listed"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
@@ -115916,7 +115876,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588690844
+     "lastrevid": 2589930786
     }
    },
    "matches": [
@@ -116322,7 +116282,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:composer/vimeo/psalm@7.52.0",
+     "source_id": "pkg:composer/vimeo/psalm@7.55.0",
      "executables": {
       "psalm": "composer:psalm",
       "psalm-language-server": "composer:psalm-language-server",
@@ -116599,23 +116559,30 @@
   {
    "id": "wikidata:Q2722952",
    "name": "Phrogram",
-   "aliases": [],
+   "aliases": [
+    "Kid’s Programming Language"
+   ],
    "sources": {
     "wikidata": {
      "id": "Q2722952",
      "name": "Phrogram",
-     "aliases": [],
+     "aliases": [
+      "Kid’s Programming Language"
+     ],
      "description": "computer programming language",
      "enwiki": null,
      "claims": {
       "official_site": [
-       "http://www.phrogram.com/"
+       "http://phrogram.com/kpl.aspx",
+       "http://www.phrogram.com/",
+       "https://web.archive.org/web/20080508140619/http://phrogram.com/kpl.aspx",
+       "https://web.archive.org/web/20150625025728/http://phrogram.com/"
       ],
       "instance_of": [
        "Q9143"
       ]
      },
-     "lastrevid": 2570473825
+     "lastrevid": 2589683197
     }
    },
    "matches": [],
@@ -118292,7 +118259,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586146321
+     "lastrevid": 2589984965
     }
    },
    "matches": [
@@ -118855,7 +118822,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586145917
+     "lastrevid": 2589948466
     }
    },
    "matches": [],
@@ -118871,8 +118838,8 @@
    "id": "wikidata:Q47607",
    "name": "PL/SQL",
    "aliases": [
-    "SQL",
     "sql",
+    "SQL",
     "Structural Query Language"
    ],
    "sources": {
@@ -118940,7 +118907,7 @@
        "Q845739"
       ]
      },
-     "lastrevid": 2588348177
+     "lastrevid": 2589950557
     }
    },
    "matches": [
@@ -119103,7 +119070,7 @@
      "licenses": [
       "Apache-2.0"
      ],
-     "source_id": "pkg:github/kitagry/bqls@v0.8.9",
+     "source_id": "pkg:github/kitagry/bqls@v0.8.10",
      "executables": {
       "bqls": "{{source.asset.bin}}"
      },
@@ -121624,7 +121591,7 @@
        "Q28937412"
       ]
      },
-     "lastrevid": 2588339794
+     "lastrevid": 2590030040
     }
    },
    "matches": [
@@ -122035,7 +122002,7 @@
        "Q1197154"
       ]
      },
-     "lastrevid": 2521747870
+     "lastrevid": 2590030895
     }
    },
    "matches": [],
@@ -122374,7 +122341,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586146354
+     "lastrevid": 2589015804
     }
    },
    "matches": [
@@ -123249,7 +123216,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588770118
+     "lastrevid": 2589964928
     }
    },
    "matches": [
@@ -123688,13 +123655,13 @@
      "name": "PROSE",
      "aliases": [],
      "description": "modeling language",
-     "enwiki": "PROSE modeling language",
+     "enwiki": "PROSE (programming language)",
      "claims": {
       "instance_of": [
        "Q9143"
       ]
      },
-     "lastrevid": 2570635976
+     "lastrevid": 2590108098
     }
    },
    "matches": [],
@@ -125416,8 +125383,8 @@
     "Python (software)",
     "Python computer language",
     "Python language",
-    "Python programming language",
     "Python Programming Language",
+    "Python programming language",
     "Python.org",
     "python3",
     "rusthon"
@@ -125526,7 +125493,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588743226
+     "lastrevid": 2589946126
     }
    },
    "matches": [
@@ -125655,7 +125622,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/autopep8@2.3.2",
+     "source_id": "pkg:pypi/autopep8@2.4.0",
      "executables": {
       "autopep8": "pypi:autopep8"
      },
@@ -125799,7 +125766,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/json-repair@0.64.10",
+     "source_id": "pkg:pypi/json-repair@0.64.11",
      "executables": {
       "json_repair": "pypi:json_repair"
      },
@@ -126104,7 +126071,7 @@
      "licenses": [
       "GPL-3.0-only"
      ],
-     "source_id": "pkg:pypi/mutt-language-server@0.1.2",
+     "source_id": "pkg:pypi/mutt-language-server@0.1.4",
      "executables": {
       "mutt-language-server": "pypi:mutt-language-server"
      },
@@ -127917,40 +127884,6 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q142212250",
-   "name": "Q142212250",
-   "aliases": [],
-   "sources": {
-    "wikidata": {
-     "id": "Q142212250",
-     "name": "Q142212250",
-     "aliases": [],
-     "description": "",
-     "enwiki": "Vim9 script",
-     "claims": {
-      "official_site": [
-       "https://www.vim.org/vim90.php"
-      ],
-      "source_repository": [
-       "https://github.com/brammool/vim9"
-      ],
-      "instance_of": [
-       "Q187432"
-      ]
-     },
-     "lastrevid": 2576377963
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
    "id": "wikidata:Q142763853",
    "name": "Q142763853",
    "aliases": [],
@@ -127991,7 +127924,7 @@
      "name": "Q143119771",
      "aliases": [],
      "description": "programming language for research",
-     "enwiki": null,
+     "enwiki": "Rattle (programming language)",
      "claims": {
       "source_repository": [
        "https://github.com/anthropics/rattle"
@@ -128000,7 +127933,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588795475
+     "lastrevid": 2589718482
     }
    },
    "matches": [],
@@ -128034,7 +127967,7 @@
        "Q951497"
       ]
      },
-     "lastrevid": 2588802895
+     "lastrevid": 2590420832
     }
    },
    "matches": [],
@@ -128203,7 +128136,7 @@
        "Q741303"
       ]
      },
-     "lastrevid": 2585484304
+     "lastrevid": 2590048933
     }
    },
    "matches": [],
@@ -128464,7 +128397,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588823008
+     "lastrevid": 2589983820
     }
    },
    "matches": [],
@@ -128587,35 +128520,6 @@
       ]
      },
      "lastrevid": 2570801356
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
-   "id": "wikidata:Q56354405",
-   "name": "Q56354405",
-   "aliases": [],
-   "sources": {
-    "wikidata": {
-     "id": "Q56354405",
-     "name": "Q56354405",
-     "aliases": [],
-     "description": "major release of the Scratch programming language",
-     "enwiki": "Scratch 3.0",
-     "claims": {
-      "instance_of": [
-       "Q3331189",
-       "Q683111"
-      ]
-     },
-     "lastrevid": 2487159280
     }
    },
    "matches": [],
@@ -129684,7 +129588,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570454166
+     "lastrevid": 2590038572
     }
    },
    "matches": [
@@ -131542,6 +131446,25 @@
    "tools": []
   },
   {
+   "id": "pldb:rattle",
+   "name": "Rattle",
+   "aliases": [],
+   "sources": {
+    "pldb": {
+     "id": "rattle",
+     "name": "Rattle"
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "pldb-listed",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
    "id": "pldb:rave",
    "name": "Rave",
    "aliases": [],
@@ -132005,8 +131928,8 @@
    "id": "wikidata:Q795929",
    "name": "REALBasic (now Xojo)",
    "aliases": [
-    "REALbasic",
-    "REALBasic"
+    "REALBasic",
+    "REALbasic"
    ],
    "sources": {
     "github_linguist": {
@@ -134058,6 +133981,25 @@
    "tools": []
   },
   {
+   "id": "pldb:rio-lang",
+   "name": "rio lang",
+   "aliases": [],
+   "sources": {
+    "pldb": {
+     "id": "rio-lang",
+     "name": "rio lang"
+    }
+   },
+   "matches": [],
+   "readiness": [
+    "pldb-listed",
+    "single-source"
+   ],
+   "package_identifiers": {},
+   "homebrew_formulas": [],
+   "tools": []
+  },
+  {
    "id": "pldb:ripple",
    "name": "Ripple",
    "aliases": [],
@@ -135361,7 +135303,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570450678
+     "lastrevid": 2590030074
     }
    },
    "matches": [
@@ -135566,7 +135508,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2575560701
+     "lastrevid": 2590036213
     }
    },
    "matches": [
@@ -136019,7 +135961,7 @@
        "Q187432"
       ]
      },
-     "lastrevid": 2588358549
+     "lastrevid": 2589964221
     }
    },
    "matches": [
@@ -136509,7 +136451,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2587632006
+     "lastrevid": 2590369668
     }
    },
    "matches": [
@@ -136595,7 +136537,7 @@
     {
      "name": "rust",
      "available": true,
-     "version": "1.100.1",
+     "version": "1.101.0",
      "executables": [
       "cargo",
       "cargo-clippy",
@@ -137131,7 +137073,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570480693
+     "lastrevid": 2590067275
     }
    },
    "matches": [
@@ -138036,8 +137978,8 @@
    "id": "wikidata:Q7388824",
    "name": "SAS",
    "aliases": [
-    "SAS language",
-    "SAS Language"
+    "SAS Language",
+    "SAS language"
    ],
    "sources": {
     "github_linguist": {
@@ -138228,7 +138170,7 @@
        "Q918333"
       ]
      },
-     "lastrevid": 2575559536
+     "lastrevid": 2589093542
     }
    },
    "matches": [],
@@ -139306,7 +139248,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588532073
+     "lastrevid": 2589973538
     }
    },
    "matches": [
@@ -140722,7 +140664,7 @@
        "Q9251401"
       ]
      },
-     "lastrevid": 2559655292
+     "lastrevid": 2589993422
     }
    },
    "matches": [
@@ -141394,7 +141336,7 @@
        "Q187432"
       ]
      },
-     "lastrevid": 1972075499
+     "lastrevid": 2590048183
     }
    },
    "matches": [],
@@ -143296,7 +143238,7 @@
        "Q7521336"
       ]
      },
-     "lastrevid": 2499498397
+     "lastrevid": 2590076611
     }
    },
    "matches": [
@@ -145014,7 +144956,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588831337
+     "lastrevid": 2589986110
     }
    },
    "matches": [
@@ -145370,7 +145312,7 @@
        "Q37045"
       ]
      },
-     "lastrevid": 2498006886
+     "lastrevid": 2590039692
     }
    },
    "matches": [
@@ -145728,7 +145670,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:pypi/snakefmt@2.1.1",
+     "source_id": "pkg:pypi/snakefmt@2.1.2",
      "executables": {
       "snakefmt": "pypi:snakefmt"
      },
@@ -146051,7 +145993,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2542394977
+     "lastrevid": 2590012398
     }
    },
    "matches": [
@@ -147156,11 +147098,10 @@
        "Q2661442",
        "Q317623",
        "Q55155149",
-       "Q6138701",
-       "Q9143"
+       "Q6138701"
       ]
      },
-     "lastrevid": 2570713108
+     "lastrevid": 2589656899
     }
    },
    "matches": [],
@@ -147195,7 +147136,7 @@
        "Q6138701"
       ]
      },
-     "lastrevid": 2466739450
+     "lastrevid": 2589657046
     }
    },
    "matches": [],
@@ -148504,7 +148445,7 @@
        "Q506883"
       ]
      },
-     "lastrevid": 2475305699
+     "lastrevid": 2589059035
     }
    },
    "matches": [
@@ -148942,8 +148883,8 @@
    "id": "wikidata:Q597330",
    "name": "Standard ML",
    "aliases": [
-    "SML",
-    "sml"
+    "sml",
+    "SML"
    ],
    "sources": {
     "github_linguist": {
@@ -149158,8 +149099,8 @@
    "id": "wikidata:Q2204794",
    "name": "Stanford Artificial Intelligence Language",
    "aliases": [
-    "SAIL",
-    "Sail"
+    "Sail",
+    "SAIL"
    ],
    "sources": {
     "github_linguist": {
@@ -151170,7 +151111,7 @@
        "Q899523"
       ]
      },
-     "lastrevid": 2458008351
+     "lastrevid": 2589125530
     }
    },
    "matches": [
@@ -151982,7 +151923,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2583400851
+     "lastrevid": 2590094371
     }
    },
    "matches": [
@@ -152781,7 +152722,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2578642284
+     "lastrevid": 2589442848
     }
    },
    "matches": [
@@ -154973,7 +154914,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2585905340
+     "lastrevid": 2589934183
     }
    },
    "matches": [
@@ -155017,8 +154958,8 @@
    "id": "wikidata:Q7475278",
    "name": "Text Executive Programming Language",
    "aliases": [
-    "TEX",
-    "tex"
+    "tex",
+    "TEX"
    ],
    "sources": {
     "pldb": {
@@ -156765,7 +156706,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570602373
+     "lastrevid": 2589378312
     }
    },
    "matches": [
@@ -157290,7 +157231,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570459441
+     "lastrevid": 2589084405
     }
    },
    "matches": [
@@ -159204,7 +159145,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586322251
+     "lastrevid": 2590036630
     }
    },
    "matches": [
@@ -159787,7 +159728,7 @@
      "licenses": [
       "MIT"
      ],
-     "source_id": "pkg:npm/eslint_d@15.1.1",
+     "source_id": "pkg:npm/eslint_d@15.1.2",
      "executables": {
       "eslint_d": "npm:eslint_d"
      },
@@ -161004,40 +160945,6 @@
    "tools": []
   },
   {
-   "id": "wikidata:Q850712",
-   "name": "Unified Expression Language",
-   "aliases": [
-    "EL",
-    "Expression Language"
-   ],
-   "sources": {
-    "wikidata": {
-     "id": "Q850712",
-     "name": "Unified Expression Language",
-     "aliases": [
-      "EL",
-      "Expression Language"
-     ],
-     "description": "domain-specific scripting language used in Java EE web applications",
-     "enwiki": null,
-     "claims": {
-      "instance_of": [
-       "Q187432"
-      ]
-     },
-     "lastrevid": 1851424936
-    }
-   },
-   "matches": [],
-   "readiness": [
-    "wikidata-linked",
-    "single-source"
-   ],
-   "package_identifiers": {},
-   "homebrew_formulas": [],
-   "tools": []
-  },
-  {
    "id": "wikidata:Q114051229",
    "name": "Unilang",
    "aliases": [],
@@ -161984,7 +161891,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570616615
+     "lastrevid": 2589380414
     }
    },
    "matches": [],
@@ -162623,8 +162530,8 @@
    "id": "wikidata:Q667566",
    "name": "VBA",
    "aliases": [
-    "Visual Basic for Applications",
-    "visual basic for applications"
+    "visual basic for applications",
+    "Visual Basic for Applications"
    ],
    "sources": {
     "github_linguist": {
@@ -162672,7 +162579,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588575072
+     "lastrevid": 2590020972
     }
    },
    "matches": [
@@ -162780,7 +162687,7 @@
        "Q1993334"
       ]
      },
-     "lastrevid": 2588338877
+     "lastrevid": 2589941544
     }
    },
    "matches": [
@@ -162926,7 +162833,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2576916715
+     "lastrevid": 2589151293
     }
    },
    "matches": [],
@@ -163578,8 +163485,8 @@
    "aliases": [
     "nvim",
     "vim",
-    "VimL",
     "viml",
+    "VimL",
     "vimscript viml"
    ],
    "sources": {
@@ -163719,10 +163626,11 @@
    ]
   },
   {
-   "id": "github_linguist:534204182",
-   "name": "Vim9 Script",
+   "id": "wikidata:Q142212250",
+   "name": "Vim9 script",
    "aliases": [
-    "vim9"
+    "vim9",
+    "Vim9"
    ],
    "sources": {
     "github_linguist": {
@@ -163737,12 +163645,50 @@
      ],
      "language_id": 534204182,
      "group": null
+    },
+    "wikidata": {
+     "id": "Q142212250",
+     "name": "Vim9 script",
+     "aliases": [
+      "Vim9"
+     ],
+     "description": "scripting language based on Vim script",
+     "enwiki": "Vim9 script",
+     "claims": {
+      "official_site": [
+       "https://www.vim.org/vim90.php"
+      ],
+      "source_repository": [
+       "https://github.com/brammool/vim9"
+      ],
+      "instance_of": [
+       "Q187432"
+      ]
+     },
+     "lastrevid": 2590357966
     }
    },
-   "matches": [],
+   "matches": [
+    {
+     "method": "exact-name-or-published-alias",
+     "key": "vim9",
+     "sources": [
+      "github_linguist",
+      "wikidata"
+     ]
+    },
+    {
+     "method": "exact-name-or-published-alias",
+     "key": "vim9script",
+     "sources": [
+      "github_linguist",
+      "wikidata"
+     ]
+    }
+   ],
    "readiness": [
     "github-language-identified",
-    "single-source"
+    "wikidata-linked"
    ],
    "package_identifiers": {},
    "homebrew_formulas": [],
@@ -163811,7 +163757,7 @@
        "Q187432"
       ]
      },
-     "lastrevid": 2310346365
+     "lastrevid": 2590135131
     }
    },
    "matches": [],
@@ -164064,7 +164010,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2541764217
+     "lastrevid": 2590023701
     }
    },
    "matches": [],
@@ -164183,12 +164129,12 @@
    "name": "Visual Basic .NET",
    "aliases": [
     "vb .net",
-    "VB.NET",
     "vb.net",
+    "VB.NET",
     "vb.net VisualBasic.NET",
     "vbnet",
-    "Visual Basic",
-    "visual basic"
+    "visual basic",
+    "Visual Basic"
    ],
    "sources": {
     "github_linguist": {
@@ -165955,7 +165901,7 @@
        "Q837330"
       ]
      },
-     "lastrevid": 2585758732
+     "lastrevid": 2590096091
     }
    },
    "matches": [
@@ -166075,7 +166021,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588873433
+     "lastrevid": 2589998947
     }
    },
    "matches": [],
@@ -166578,7 +166524,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570440305
+     "lastrevid": 2589999162
     }
    },
    "matches": [],
@@ -167018,7 +166964,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2575625389
+     "lastrevid": 2590035301
     }
    },
    "matches": [
@@ -167775,7 +167721,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570802071
+     "lastrevid": 2590078335
     }
    },
    "matches": [],
@@ -168872,8 +168818,8 @@
    "id": "wikidata:Q2115",
    "name": "XML",
    "aliases": [
-    "eXtensible Markup Language",
-    "Extensible Markup Language"
+    "Extensible Markup Language",
+    "eXtensible Markup Language"
    ],
    "sources": {
     "wikidata": {
@@ -168903,7 +168849,7 @@
        "Q37045"
       ]
      },
-     "lastrevid": 2588332591
+     "lastrevid": 2589933190
     }
    },
    "matches": [],
@@ -169048,7 +168994,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2588942774
+     "lastrevid": 2590023768
     }
    },
    "matches": [],
@@ -169393,7 +169339,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2570735768
+     "lastrevid": 2589943408
     }
    },
    "matches": [],
@@ -170031,7 +169977,7 @@
        "Q9143"
       ]
      },
-     "lastrevid": 2586201612
+     "lastrevid": 2589946393
     }
    },
    "matches": [

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T02:13:17+00:00",
- "count": 244,
+ "generated_at": "2026-12-29T00:13:06+00:00",
+ "count": 242,
  "matches": [
   {
    "method": "exact-name-or-published-alias",
@@ -87,16 +87,6 @@
     "pldb:inform"
    ],
    "reason": "ambiguous-crosswalk"
-  },
-  {
-   "method": "exact-name-or-published-alias",
-   "key": "julia",
-   "candidates": [
-    "github_linguist:184",
-    "wikidata:Q2613697",
-    "wikidata:Q28974961"
-   ],
-   "reason": "ambiguous-exact-name"
   },
   {
    "method": "exact-name-or-published-alias",
@@ -1110,6 +1100,16 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "e",
+   "candidates": [
+    "github_linguist:92",
+    "wikidata:Q2658244",
+    "wikidata:Q5324777"
+   ],
+   "reason": "ambiguous-exact-name"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "holyc",
    "candidates": [
     "github_linguist:928121743",
@@ -1214,7 +1214,8 @@
    "candidates": [
     "pldb:amiga-e",
     "pldb:e",
-    "wikidata:Q2658244"
+    "wikidata:Q2658244",
+    "wikidata:Q5324777"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -1651,16 +1652,6 @@
    "reason": "same-source-collision"
   },
   {
-   "method": "exact-name-or-published-alias",
-   "key": "hpgl",
-   "candidates": [
-    "pldb:hp-gl",
-    "wikidata:Q1422842",
-    "wikidata:Q4657151"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
    "method": "exact-wikipedia-sitelink",
    "key": "ibmrpg",
    "candidates": [
@@ -1709,16 +1700,6 @@
     "pldb:janus-programming-language",
     "wikidata:Q25345964",
     "wikidata:Q6155940"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
-   "method": "exact-name-or-published-alias",
-   "key": "julia",
-   "candidates": [
-    "pldb:julia",
-    "wikidata:Q2613697",
-    "wikidata:Q28974961"
    ],
    "reason": "ambiguous-exact-name"
   },
@@ -1947,6 +1928,15 @@
   },
   {
    "method": "exact-name-or-published-alias",
+   "key": "ocl",
+   "candidates": [
+    "pldb:ocl",
+    "wikidata:Q7097738"
+   ],
+   "reason": "same-source-collision"
+  },
+  {
+   "method": "exact-name-or-published-alias",
    "key": "opl",
    "candidates": [
     "pldb:opl",
@@ -2014,16 +2004,6 @@
     "pldb:pearl",
     "wikidata:Q2043979",
     "wikidata:Q42478"
-   ],
-   "reason": "ambiguous-exact-name"
-  },
-  {
-   "method": "exact-name-or-published-alias",
-   "key": "phoenixobjectbasic",
-   "candidates": [
-    "pldb:phoenix-object-basic",
-    "wikidata:Q110885022",
-    "wikidata:Q7186942"
    ],
    "reason": "ambiguous-exact-name"
   },
